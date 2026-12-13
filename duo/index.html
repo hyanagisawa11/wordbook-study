@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#174e96">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DUO">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="study.webmanifest">
+<title>英語の復習ノート</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%}button,label{touch-action:manipulation}body{margin:0;background:repeating-linear-gradient(#f5f8fc 0 27px,#e3ebf6 27px 28px);color:#182945;font:16px/1.6 system-ui,sans-serif}main{max-width:560px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}header{color:#174e96;font-weight:800;letter-spacing:.08em;padding:0 0 12px;border-bottom:1px solid #b9cbe2}nav,.row{display:flex;gap:8px;flex-wrap:wrap}nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(6,1fr);gap:0;background:#fff;border-top:1px solid #9eb6d3;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}nav button{border:0;border-radius:10px;padding:6px 0;min-height:52px;font-size:13px;font-weight:600;color:#182945;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}nav button span{font-size:20px;line-height:1}nav button[aria-pressed=true]{background:#174e96;color:#fff}header{margin-bottom:14px}button{font:inherit;cursor:pointer;padding:10px 16px;min-height:44px;border:1px solid #9eb6d3;border-radius:12px;background:#fff;color:#182945}button.primary,button[aria-pressed=true]{background:#174e96;color:#fff;border-color:#174e96}button:disabled{opacity:.5;cursor:default}.panel{background:#fff;border:1px solid #d1ddec;border-radius:24px;padding:24px}h1{font-size:28px;margin:0 0 12px}p{margin:8px 0 18px}.muted,small{color:#33465f}.word{color:#174e96;font-family:Georgia,serif;font-size:36px;line-height:1.2;margin:22px 0}.sentence{font-family:Georgia,serif;font-size:22px;line-height:1.5}.ja-big{font-size:20px;font-weight:600;line-height:1.6;margin:18px 0}#status{margin-top:18px}.pair{display:grid;gap:12px}.pair>button{text-align:left}.pair small{display:block}.pair .primary small{color:#e3efff}button:focus-visible{outline:3px solid #2269bd;outline-offset:3px}
+.detail{margin:12px 0 18px;padding:14px 16px;background:#edf4fd;border-left:3px solid #174e96;border-radius:8px}.detail p{margin:0 0 8px}.detail p:last-child{margin:0}.detail strong{color:#174e96}
+.stepper{display:flex;align-items:center;gap:12px;margin:12px 0}.stepper output{font-size:32px;font-weight:700;min-width:3ch;text-align:center;color:#174e96}.progress{display:block;height:8px;background:#e3ebf6;border-radius:4px;overflow:hidden;margin:6px 0 0}.progress span{display:block;height:100%;background:#174e96}.pair .primary .progress{background:#5b82b8}.pair .primary .progress span{background:#fff}
+.cloze{font-family:Georgia,serif;font-size:22px;line-height:2.1;margin:12px 0 18px}.cloze .blank{display:inline-block;min-width:4.2em;min-height:0;padding:0 6px;margin:0 2px;border:0;border-bottom:2px solid #174e96;border-radius:0;background:#f3f7fd;color:#174e96;font:inherit;line-height:1.5;vertical-align:baseline}.cloze .blank.empty{color:transparent}.cloze .blank.ok{color:#1d7a3e;border-color:#1d7a3e;background:#e9f6ee}.cloze .blank.ng{color:#b3261e;border-color:#b3261e;background:#fdeceb;text-decoration:line-through}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}.chips button{border-radius:22px;font-family:Georgia,serif;box-shadow:0 2px 0 #c7d6ea}.ok-text{color:#1d7a3e}.ng-text{color:#b3261e}
+.terms{margin:0;padding:0;list-style:none}.terms li{padding:6px 0;border-top:1px solid #d9e4f1}.terms li:first-child{border-top:0}
+.filebtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:12px;background:#174e96;color:#fff;font-weight:600;cursor:pointer}.filebtn input{position:absolute;width:1px;height:1px;opacity:0}.badge{display:inline-block;padding:2px 10px;border-radius:12px;background:#e9f6ee;color:#1d7a3e;font-size:14px}.badge.warn{background:#fdf3e1;color:#8a5300}
+</style>
+<main><header>英語の復習ノート</header>
+<nav aria-label="学習メニュー" id="nav"><button data-tab="home"><span aria-hidden="true">⌂</span>今日</button><button data-tab="quiz"><span aria-hidden="true">✎</span>クイズ</button><button data-tab="words"><span aria-hidden="true">▭</span>単語</button><button data-tab="examples"><span aria-hidden="true">❝</span>例文</button><button data-tab="library"><span aria-hidden="true">☰</span>一覧</button><button data-tab="settings"><span aria-hidden="true">⚙</span>設定</button></nav>
+<section class="panel" id="screen"></section><p id="status" role="status"></p>
+<small id="footer">個人学習用</small></main>
+<script type="application/json" id="duo-content">null</script>
+<script>
+const screen = document.querySelector('#screen');
+const status = document.querySelector('#status');
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let offlineReady = false;
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+ navigator.serviceWorker.register('./study-worker.js').then(() => navigator.serviceWorker.ready).then(() => { offlineReady = true; if (tab === 'settings') render(); })
+  .catch(() => { status.textContent = 'オフライン用の保存に失敗しました。'; });
+}
+navigator.storage?.persist?.().catch(() => {});
+
+// ---- 教材の読み込み（iPhoneではファイルから取り込み、端末内に保存） ----
+const contentKey = 'duo-content-v1';
+function validContent(c) { return c && Array.isArray(c.sections) && c.sections.length > 0 && Array.isArray(c.vocabulary) && c.sections.every(s => Array.isArray(s.examples)); }
+let embedded = null, imported = null;
+try { embedded = JSON.parse(document.querySelector('#duo-content').textContent || 'null'); } catch {}
+try { imported = JSON.parse(localStorage.getItem(contentKey) || 'null'); } catch {}
+const duo = validContent(imported) ? imported : validContent(embedded) ? embedded : null;
+const contentSource = duo === imported ? 'imported' : 'embedded';
+function importButton(label) { return '<label class="filebtn">'+label+'<input type="file" id="content-file"></label>'; }
+async function importContent(file) {
+ try {
+  const data = JSON.parse(await file.text());
+  if (!validContent(data)) throw new Error('形式が違います');
+  const vocab = new Set(data.vocabulary.map(v => v.id));
+  for (const s of data.sections) for (const e of s.examples) for (const r of e.vocabularyRefs) if (!vocab.has(r.id)) throw new Error('語句 '+r.id+' が見つかりません');
+  localStorage.setItem(contentKey, JSON.stringify(data));
+  location.reload();
+ } catch (error) { status.textContent = '読み込めませんでした（'+error.message+'）。duo-study-data.json を選んでください。'; }
+}
+document.addEventListener('change', event => { if (event.target.id === 'content-file' && event.target.files[0]) importContent(event.target.files[0]); });
+if (!duo) {
+ document.querySelector('#nav').hidden = true;
+ screen.innerHTML = '<h1>教材を読み込む</h1><p>Macの duo フォルダにある <strong>duo-study-data.json</strong> を選んでください（iCloud Drive、またはAirDropで「ファイル」に保存したもの）。</p><p class="muted">教材はこのiPhoneの中にだけ保存され、読み込み後は通信がなくても使えます。</p>'+importButton('ファイルを選ぶ');
+ throw new Error('教材が未読み込みです');
+}
+
+// ---- 教材 ----
+const vocabulary = new Map(duo.vocabulary.map(item => [item.id, item]));
+const examples = duo.sections.flatMap(section => section.examples.map(example => ({ ...example, section })));
+const wordCards = examples.flatMap(example => example.vocabularyRefs.map(ref => {
+ const item = vocabulary.get(ref.id);
+ return { id: ref.id + ':' + ref.senseId, item, sense: item.senses.find(s => s.id === ref.senseId), surface: ref.surface, example };
+}));
+const wordById = new Map(wordCards.map(card => [card.id, card]));
+const exampleById = new Map(examples.map(example => [example.id, example]));
+document.querySelector('#footer').textContent = '個人学習用 · DUO 3.0 ' + duo.sections.map(s => s.title).filter(Boolean).join('・') + '（例文' + examples.length + ' · 語句' + wordCards.length + '）';
+
+// ---- 保存（IDで記録。旧サンプルの記録キーには触れない） ----
+let persistent = true;
+function load(k, fallback) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; } catch { persistent = false; return fallback; } }
+function store(k, v) { try { if (persistent) localStorage.setItem(k, JSON.stringify(v)); } catch { persistent = false; } }
+const cardsKey = 'duo-cards-v1', settingsKey = 'duo-study-settings-v1', progressKey = 'duo-study-daily-v1';
+const reviews = { 'word-en-ja': {}, 'word-ja-en': {}, example: {}, ...load(cardsKey, {}) };
+let settings = { dailyQuiz: 20, roundQuiz: 5, ...load(settingsKey, {}) };
+let progress = load(progressKey, {});
+function today() { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function todayProgress() { if (progress.date !== today()) progress = { date: today(), answered: 0, correct: 0 }; return progress; }
+function clampSetting(n, max) { return Math.min(Math.max(1, n|0), max); }
+function dailyGoal() { return clampSetting(settings.dailyQuiz, 999); }
+function roundSize() { return clampSetting(settings.roundQuiz, wordCards.length); }
+function isDue(deck, id) { const t = reviews[deck][id]; return !t || t <= Date.now(); }
+function countAnswer(ok) { const p = todayProgress(); p.answered++; if (ok) p.correct++; store(progressKey, p); }
+function shuffled(values) { const r = [...values]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
+function speak(text, rate = 1) {
+ if (!window.speechSynthesis) { status.textContent = 'このブラウザーでは読み上げを利用できません。'; return; }
+ window.speechSynthesis.cancel();
+ const speech = new SpeechSynthesisUtterance(text);
+ speech.lang = 'en-US'; speech.rate = rate;
+ speech.onerror = e => { if (!['interrupted','canceled'].includes(e.error)) status.textContent = '読み上げを利用できませんでした。'; };
+ window.speechSynthesis.speak(speech);
+}
+
+// ---- 状態 ----
+let tab = 'home', listMode = 'words';
+let wordReversed = false, wordQueue = [], wordPos = 0, wordRevealed = false;
+let exQueue = [], exPos = 0, exRevealed = false;
+let quizMode = 'word', quizReversed = false, quizOrder = [], quizIndex = 0, score = 0, answer = null, quizChoices = [], cloze = null;
+const wordDeck = () => wordReversed ? 'word-ja-en' : 'word-en-ja';
+
+function startWords(all = false) { wordQueue = wordCards.filter(c => all || isDue(wordDeck(), c.id)); wordPos = 0; wordRevealed = false; }
+function startExamples(all = false) { exQueue = examples.filter(e => all || isDue('example', e.id)); exPos = 0; exRevealed = false; }
+
+// ---- 共通の表示部品 ----
+const sayButton = (text, label = '🔊 聞く') => '<button data-say="'+esc(text)+'">'+label+'</button>';
+const gradeButtons = '<div class="row"><button data-days="1">忘れた · 明日</button><button data-days="3">迷った · 3日後</button><button class="primary" data-days="7">できた · 7日後</button></div>';
+function wordDetail(card, withExample = true) {
+ const ipa = card.item.pronunciations?.[0]?.ipa;
+ return '<section class="detail" aria-label="語句の解説"><small>'+esc(card.example.section.title)+' · 例文 '+card.example.number+'</small><p><strong lang="en">'+esc(card.item.headword)+'</strong>'+(ipa ? ' /'+esc(ipa)+'/' : '')+' · '+esc(card.sense.meaning)+'</p><p>'+esc(card.sense.explanation)+'</p>'+(withExample ? '<p lang="en">'+esc(card.example.english)+'</p><p>'+esc(card.example.japanese)+'</p>' : '')+'</section>';
+}
+function termList(example) {
+ return '<ul class="terms">'+example.vocabularyRefs.map(r => { const c = wordById.get(r.id+':'+r.senseId); return '<li><strong lang="en">'+esc(c.item.headword)+'</strong> · '+esc(c.sense.meaning)+'</li>'; }).join('')+'</ul>';
+}
+
+// ---- 単語クイズ（4択） ----
+const quizEntries = wordCards.map(c => [c.item.headword, c.sense.meaning]);
+function choicesFor(correct) {
+ const side = quizReversed ? 0 : 1;
+ const seen = new Set([quizEntries[correct][side]]);
+ const distractors = shuffled(quizEntries.map((_, i) => i)).filter(i => { if (seen.has(quizEntries[i][side])) return false; seen.add(quizEntries[i][side]); return true; });
+ return shuffled([correct, ...distractors.slice(0, 3)]);
+}
+
+// ---- 例文クイズ（穴埋め） ----
+function buildCloze(example) {
+ const blanks = [];
+ example.vocabularyRefs.filter(r => r.surface).map(r => ({ text: r.surface, start: example.english.indexOf(r.surface), ref: r }))
+  .filter(b => b.start >= 0).sort((a, b) => a.start - b.start)
+  .forEach(b => { b.end = b.start + b.text.length; if (!blanks.length || b.start >= blanks[blanks.length-1].end) blanks.push(b); });
+ const seen = new Set(blanks.map(b => b.text.toLowerCase()));
+ const distractors = [];
+ for (const s of shuffled(examples.filter(e => e !== example).flatMap(e => e.vocabularyRefs.map(r => r.surface).filter(Boolean)))) {
+  if (distractors.length >= 3) break;
+  if (!seen.has(s.toLowerCase())) { seen.add(s.toLowerCase()); distractors.push(s); }
+ }
+ return { example, blanks, pool: shuffled([...blanks.map(b => b.text), ...distractors]), filled: blanks.map(() => null), checked: false };
+}
+function clozeCorrect(i) { return cloze.filled[i] !== null && cloze.pool[cloze.filled[i]] === cloze.blanks[i].text; }
+function renderCloze(head) {
+ const {example, blanks, pool, filled, checked} = cloze;
+ let html = '', pos = 0;
+ blanks.forEach((b, i) => {
+  html += esc(example.english.slice(pos, b.start));
+  const text = filled[i] === null ? '＿' : pool[filled[i]];
+  const cls = 'blank' + (filled[i] === null ? ' empty' : '') + (checked ? (clozeCorrect(i) ? ' ok' : ' ng') : '');
+  html += '<button class="'+cls+'" data-blank="'+i+'" '+(checked?'disabled':'')+' aria-label="空欄'+(i+1)+'">'+esc(text)+'</button>';
+  pos = b.end;
+ });
+ html += esc(example.english.slice(pos));
+ const used = new Set(filled);
+ const chips = checked ? '' : '<p class="muted">単語カードをタップして、空欄に前から順に入れます。入れたカードは空欄をタップすると戻ります。</p><div class="chips">'+pool.map((t, j) => used.has(j) ? '' : '<button data-pool="'+j+'" lang="en">'+esc(t)+'</button>').join('')+'</div>';
+ const allFilled = filled.every(f => f !== null);
+ const ok = checked && blanks.every((_, i) => clozeCorrect(i));
+ const result = !checked ? '<button class="primary" data-act="check" '+(allFilled?'':'disabled')+'>答え合わせ</button>'
+  : '<p role="status" class="'+(ok?'ok-text':'ng-text')+'"><strong>'+(ok ? '全問正解！' : blanks.filter((_, i) => clozeCorrect(i)).length+' / '+blanks.length+' 正解')+'</strong></p><section class="detail"><p lang="en">'+esc(example.english)+'</p><p>'+esc(example.japanese)+'</p><p>'+sayButton(example.english)+'</p></section>'+termList(example)+'<p><button class="primary" data-act="advance">次へ</button></p>';
+ return head+'<p class="ja-big">'+esc(example.japanese)+'</p><p class="cloze" lang="en">'+html+'</p>'+chips+result;
+}
+
+// ---- 画面 ----
+function render() {
+ document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === tab));
+ if (tab === 'home') {
+  const p = todayProgress(), goal = dailyGoal();
+  const dueEnJa = wordCards.filter(c => isDue('word-en-ja', c.id)).length, dueJaEn = wordCards.filter(c => isDue('word-ja-en', c.id)).length;
+  screen.innerHTML = '<h1>今日の学習</h1><div class="pair">'
+   +'<button class="primary" data-act="quiz">クイズ<small>単語4択・例文の穴埋め · 1回'+roundSize()+'問 · 今日 '+p.answered+' / 目標'+goal+'問'+(p.answered>=goal?' · 達成':'')+'</small><span class="progress"><span style="width:'+Math.min(100, p.answered/goal*100)+'%"></span></span></button>'
+   +'<button data-act="words">単語カード<small>復習待ち 英→日 '+dueEnJa+'語 · 日→英 '+dueJaEn+'語</small></button>'
+   +'<button data-act="examples">例文カード<small>復習待ち '+examples.filter(e => isDue('example', e.id)).length+' / '+examples.length+'文 · 和訳から英文を思い出す</small></button></div>';
+ } else if (tab === 'words') {
+  const card = wordQueue[wordPos];
+  const directions = '<div class="row" aria-label="出題方向"><button data-act="en-ja" aria-pressed="'+!wordReversed+'">英語 → 日本語</button><button data-act="ja-en" aria-pressed="'+wordReversed+'">日本語 → 英語</button></div>';
+  if (!card) { screen.innerHTML = directions+'<h1>復習待ちの単語はありません</h1><div class="row"><button class="primary" data-act="words-all">全'+wordCards.length+'語をもう一度</button><button data-act="examples">例文カードへ</button></div>'; return; }
+  const prompt = wordReversed ? card.sense.meaning : card.item.headword;
+  screen.innerHTML = directions+'<small>単語カード · '+(wordPos+1)+' / '+wordQueue.length+'</small><h1 class="word" lang="'+(wordReversed?'ja':'en')+'">'+esc(prompt)+'</h1>'
+   +(wordRevealed
+    ? (wordReversed ? '<p class="word" lang="en" style="font-size:28px;margin:0 0 8px">'+esc(card.item.headword)+'</p>' : '')+wordDetail(card)+'<div class="row" style="margin-bottom:12px">'+sayButton(card.item.headword, '🔊 単語')+sayButton(card.example.english, '🔊 例文')+'<button data-goex="'+card.example.id+'">例文カードへ</button></div>'+gradeButtons
+    : '<p class="muted">'+(wordReversed ? '英語を思い出してから答えを確認。' : '意味を思い出してから答えを確認。')+'</p><div class="row"><button class="primary" data-act="reveal">答えを見る</button>'+(wordReversed ? '' : sayButton(card.item.headword))+'</div>');
+ } else if (tab === 'examples') {
+  const ex = exQueue[exPos];
+  if (!ex) { screen.innerHTML = '<h1>復習待ちの例文はありません</h1><div class="row"><button class="primary" data-act="examples-all">全'+examples.length+'文をもう一度</button><button data-act="quiz">クイズへ</button></div>'; return; }
+  screen.innerHTML = '<small>例文カード · '+esc(ex.section.title)+' · 例文 '+ex.number+' · '+(exPos+1)+' / '+exQueue.length+'</small><p class="ja-big">'+esc(ex.japanese)+'</p>'
+   +'<div class="row"><button data-say="'+esc(ex.english)+'">▶ 等速</button><button data-say="'+esc(ex.english)+'" data-rate="0.75">▶ ゆっくり</button></div>'
+   +(exRevealed
+    ? '<p class="sentence" lang="en">'+esc(ex.english)+'</p>'+termList(ex)+'<p></p>'+gradeButtons
+    : '<p class="muted">英文を思い出して（または音声を聞いて）から確認。</p><button class="primary" data-act="reveal-ex">英文を見る</button>');
+ } else if (tab === 'quiz') {
+  const modes = '<div class="row" aria-label="クイズの種類"><button data-act="mode-word" aria-pressed="'+(quizMode==='word')+'">単語クイズ</button><button data-act="mode-cloze" aria-pressed="'+(quizMode==='cloze')+'">例文クイズ</button></div>';
+  const directions = quizMode === 'word' ? '<div class="row" style="margin-top:8px" aria-label="出題方向"><button data-act="quiz-en-ja" aria-pressed="'+!quizReversed+'">英語 → 日本語</button><button data-act="quiz-ja-en" aria-pressed="'+quizReversed+'">日本語 → 英語</button></div>' : '';
+  const head = modes + directions;
+  const correct = quizOrder[quizIndex];
+  if (correct === undefined) {
+   const p = todayProgress();
+   screen.innerHTML = head+'<h1 style="margin-top:18px">'+score+' / '+quizOrder.length+' 問正解</h1><p>'+(p.answered >= dailyGoal() ? '今日の目標 '+dailyGoal()+'問を達成しました（今日 '+p.answered+'問）。' : '今日 '+p.answered+' / 目標'+dailyGoal()+'問')+'</p><button class="primary" data-act="retry">もう一度（'+quizOrder.length+'問）</button>';
+   return;
+  }
+  const counter = '<p><small>問題 '+(quizIndex+1)+' / '+quizOrder.length+' ・ '+score+'点</small></p>';
+  if (quizMode === 'cloze') { screen.innerHTML = renderCloze(head+counter); return; }
+  const promptIndex = quizReversed ? 1 : 0, answerIndex = 1 - promptIndex;
+  screen.innerHTML = head+counter+'<h1 class="word" lang="'+(quizReversed?'ja':'en')+'">'+esc(quizEntries[correct][promptIndex])+'</h1><div class="pair">'
+   +quizChoices.map(i => '<button data-choice="'+i+'" '+(answer===null?'':'disabled')+(answer!==null&&i===correct?' class="primary"':'')+'>'+esc(quizEntries[i][answerIndex])+'</button>').join('')+'</div>'
+   +(answer===null ? '' : '<p role="status" class="'+(answer===correct?'ok-text':'ng-text')+'"><strong>'+(answer===correct ? '正解！' : '不正解：正解は「'+esc(quizEntries[correct][answerIndex])+'」')+'</strong></p>'+wordDetail(wordCards[correct])+'<button class="primary" data-act="advance">次へ</button>');
+ } else if (tab === 'library') {
+  const exMode = listMode === 'examples';
+  screen.innerHTML = '<h1>教材一覧</h1><div class="row"><button data-act="list-words" aria-pressed="'+!exMode+'">全単語（'+wordCards.length+'）</button><button data-act="list-examples" aria-pressed="'+exMode+'">全例文（'+examples.length+'）</button></div>'
+   + duo.sections.map(section => '<h2 style="font-size:18px;margin:22px 0 0">'+esc(section.title)+'</h2>' + (exMode
+     ? section.examples.map(e => '<article><hr><p lang="en"><small>'+e.number+'.</small> <strong>'+esc(e.english)+'</strong></p><p>'+esc(e.japanese)+'</p><button data-goex="'+e.id+'">例文カードで練習</button></article>').join('')
+     : wordCards.filter(c => c.example.section === section || c.example.section.id === section.id).map(c => '<article><hr><p lang="en"><strong>'+esc(c.item.headword)+'</strong> <small>例文 '+c.example.number+'</small></p><p>'+esc(c.sense.meaning)+'</p><button data-goex="'+c.example.id+'">この例文へ</button></article>').join(''))).join('');
+ } else if (tab === 'settings') {
+  const p = todayProgress();
+  const stepper = (name, value, max, presets, allLabel) => '<div class="stepper"><button data-step="'+name+'" data-delta="-1" aria-label="1減らす" '+(value<=1?'disabled':'')+'>−</button><output aria-live="polite">'+value+'</output>問<button data-step="'+name+'" data-delta="1" aria-label="1増やす" '+(value>=max?'disabled':'')+'>＋</button></div><div class="row">'+presets.filter((n,i,a)=>n<=max&&a.indexOf(n)===i).map(n=>'<button data-step="'+name+'" data-set="'+n+'" aria-pressed="'+(value===n)+'">'+(allLabel&&n===max?allLabel:n+'問')+'</button>').join('')+'</div>';
+  screen.innerHTML = '<h1>設定</h1><p><strong>1回の問題数</strong><br><small>解き終えたら何回でも続けられます。単語クイズは最大'+wordCards.length+'問、例文クイズは最大'+examples.length+'問です。</small></p>'+stepper('roundQuiz', roundSize(), wordCards.length, [5,10,20,wordCards.length], '全問')
+   +'<hr><p><strong>1日の目標（目安）</strong><br><small>達成後も続けて解けます。単語・例文クイズの回答数を合計します。</small></p>'+stepper('dailyQuiz', dailyGoal(), 999, [10,20,30,50])
+   +'<p class="muted">今日の進捗：'+p.answered+'問回答 · '+p.correct+'問正解</p>'
+   +'<hr><p><strong>教材</strong><br><small>'+esc(duo.sections.map(s => s.title).join('・'))+' · 例文'+examples.length+' · 語句'+wordCards.length+(contentSource==='imported'?'（この端末に保存済み）':'（ファイルに埋め込み）')+'</small></p><p><small>Codexがセクションを追加したら、新しい duo-study-data.json を読み込み直してください。復習記録はそのまま残ります。</small></p>'+importButton('教材ファイルを読み込み直す')
+   +'<hr><p><strong>オフライン</strong><br>'+(offlineReady ? '<span class="badge">準備完了：通信なしで開けます</span>' : '<span class="badge warn">未準備：HTTPSで一度開くと保存されます</span>')+'</p>';
+ }
+}
+
+function startQuiz() {
+ const pool = quizMode === 'word' ? wordCards : examples;
+ quizOrder = shuffled(pool.map((_, i) => i)).slice(0, Math.min(roundSize(), pool.length));
+ quizIndex = 0; score = 0; answer = null;
+ prepareQuestion();
+}
+function prepareQuestion() {
+ const q = quizOrder[quizIndex];
+ if (q === undefined) return;
+ if (quizMode === 'word') quizChoices = choicesFor(q); else cloze = buildCloze(examples[q]);
+}
+function navigate(next) {
+ window.speechSynthesis?.cancel();
+ status.textContent = '';
+ if (next === 'words' && wordPos >= wordQueue.length) startWords();
+ if (next === 'examples' && exPos >= exQueue.length) startExamples();
+ if (next === 'quiz') startQuiz();
+ tab = next; render(); window.scrollTo(0, 0);
+}
+function grade(days) {
+ const date = new Date(); date.setDate(date.getDate() + days); date.setHours(0,0,0,0);
+ if (tab === 'words') { reviews[wordDeck()][wordQueue[wordPos].id] = date.getTime(); wordPos++; wordRevealed = false; }
+ else { reviews.example[exQueue[exPos].id] = date.getTime(); exPos++; exRevealed = false; }
+ store(cardsKey, reviews);
+ status.textContent = persistent ? '次回の復習日を記録しました。' : 'この画面を開いている間だけ記録します。';
+}
+
+document.querySelector('main').addEventListener('click', event => {
+ const button = event.target.closest('button');
+ if (!button || button.disabled) return;
+ const d = button.dataset;
+ if (d.say !== undefined) { speak(d.say, Number(d.rate || 1)); return; }
+ if (d.step) {
+  const current = d.step === 'roundQuiz' ? roundSize() : dailyGoal();
+  settings[d.step] = d.set ? Number(d.set) : current + Number(d.delta);
+  store(settingsKey, settings); return render();
+ }
+ if (d.tab) return navigate(d.tab);
+ if (['quiz','words','examples'].includes(d.act)) return navigate(d.act);
+ if (d.goex) { exQueue = [exampleById.get(d.goex)]; exPos = 0; exRevealed = false; return navigate('examples'); }
+ if (d.act === 'words-all') { startWords(true); return render(); }
+ if (d.act === 'examples-all') { startExamples(true); return render(); }
+ if (d.act === 'en-ja' || d.act === 'ja-en') {
+  const r = d.act === 'ja-en'; if (r === wordReversed) return;
+  wordReversed = r; startWords(); return render();
+ }
+ if (d.act === 'mode-word' || d.act === 'mode-cloze') {
+  const m = d.act === 'mode-word' ? 'word' : 'cloze'; if (m === quizMode) return;
+  quizMode = m; return navigate('quiz');
+ }
+ if (d.act === 'quiz-en-ja' || d.act === 'quiz-ja-en') {
+  const r = d.act === 'quiz-ja-en'; if (r === quizReversed) return;
+  quizReversed = r; return navigate('quiz');
+ }
+ if (d.act === 'retry') return navigate('quiz');
+ if (d.act === 'list-words' || d.act === 'list-examples') listMode = d.act === 'list-words' ? 'words' : 'examples';
+ else if (d.choice !== undefined && answer === null) { answer = Number(d.choice); const ok = answer === quizOrder[quizIndex]; if (ok) score++; countAnswer(ok); }
+ else if (d.pool !== undefined && cloze && !cloze.checked) { const i = cloze.filled.indexOf(null); if (i >= 0) cloze.filled[i] = Number(d.pool); }
+ else if (d.blank !== undefined && cloze && !cloze.checked) cloze.filled[Number(d.blank)] = null;
+ else if (d.act === 'check' && cloze) { cloze.checked = true; const ok = cloze.blanks.every((_, i) => clozeCorrect(i)); if (ok) score++; countAnswer(ok); }
+ else if (d.act === 'advance') { quizIndex++; answer = null; prepareQuestion(); render(); window.scrollTo(0, 0); return; }
+ else if (d.days) grade(Number(d.days));
+ else if (d.act === 'reveal') wordRevealed = true;
+ else if (d.act === 'reveal-ex') exRevealed = true;
+ render();
+});
+render();
+</script>
+</html>
