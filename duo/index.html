@@ -19,9 +19,25 @@
 .terms{margin:0;padding:0;list-style:none}.terms li{padding:6px 0;border-top:1px solid #d9e4f1}.terms li:first-child{border-top:0}
 .filebtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:12px;background:#174e96;color:#fff;font-weight:600;cursor:pointer}.filebtn input{position:absolute;width:1px;height:1px;opacity:0}.badge{display:inline-block;padding:2px 10px;border-radius:12px;background:#e9f6ee;color:#1d7a3e;font-size:14px}.badge.warn{background:#fdf3e1;color:#8a5300}
 .range{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px;font-size:15px}.range select{font:inherit;font-size:16px;min-height:40px;padding:4px 6px;border:1px solid #9eb6d3;border-radius:10px;background:#fff;color:#182945}.range .muted{font-size:14px}.search{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid #9eb6d3;border-radius:12px;margin:12px 0 4px}.libitem{border-top:1px solid #d9e4f1;padding:10px 0}.libitem p{margin:0 0 6px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px}#book-select{font:inherit;font-size:14px;font-weight:600;letter-spacing:0;min-height:40px;max-width:55%;padding:4px 8px;border:1px solid #9eb6d3;border-radius:20px;background:#fff;color:#182945}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;background:#e3ebf6;border-radius:14px;margin:0 0 14px}.seg button{border:0;min-height:40px;border-radius:10px;background:transparent;font-weight:600}.seg button[aria-pressed=true]{background:#174e96;color:#fff}
+.card{background:#fff;border:1px solid #d1ddec;border-radius:18px;padding:14px;margin:0 0 14px}.selcard{border:2px solid #174e96}.cardhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.cardhead strong{font-size:17px}
+.hero{background:#174e96;color:#fff;border-radius:18px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 14px}.hero small{color:#d4e4fb;font-size:12px}.big{font-size:48px;font-weight:800;line-height:1}.hnum{font-size:22px;font-weight:800;line-height:1.2}
+.calhead{display:flex;justify-content:space-between;align-items:center}.calhead button{width:44px;height:44px;border:0;background:none;color:#174e96;font-size:22px;padding:0}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal.wk{text-align:center;font-size:12px;color:#33465f;margin:2px 0 4px}.cal button{aspect-ratio:1;min-height:34px;min-width:0;padding:0;border-radius:9px;font-size:13px;font-weight:600}.cal button:disabled{opacity:1}
+.legend{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:8px;font-size:12px;color:#33465f}.legend i,.legend3 i{display:inline-block;width:12px;height:12px;border-radius:3px}.legend3{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px}.legend3 span{display:flex;align-items:center;gap:5px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stats4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.stat{background:#f3f7fd;border-radius:12px;padding:8px 10px;min-width:0}.stat small{display:block;font-size:12px}.stat b{display:block;font-size:20px;line-height:1.3}.stat b small{display:inline;font-size:12px;font-weight:600}.stat.dark{background:#174e96;color:#fff}.stat.dark small{color:#d4e4fb}.stat.warn{background:#fdf3e1;color:#8a5300}
+.week{display:flex;align-items:flex-end;gap:8px;height:120px;position:relative;border-bottom:1px solid #d1ddec}.week>div{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px}.week>div span{display:block;width:100%;max-width:28px;border-radius:6px 6px 0 0;min-height:2px}.week small{font-size:11px;color:#33465f}.week .goal{position:absolute;left:0;right:0;border-top:1px dashed #9eb6d3}.weeklabels{display:flex;gap:8px;margin-top:4px}.weeklabels small{flex:1;text-align:center;font-size:12px;color:#33465f}
+.pctbig{font-size:38px;font-weight:800;color:#174e96;line-height:1.1}.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#edf2f8;margin:8px 0}.bar span{display:block;height:100%}
+.secgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(32px,1fr));gap:4px}.secgrid button{aspect-ratio:1;min-height:34px;min-width:0;padding:0;border-radius:8px;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.dots{display:flex;gap:2px;height:4px}.dots i{display:block;width:4px;height:4px;border-radius:2px;background:currentColor}
+.bookchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:0 0 10px}.bookchips button{flex:none;min-height:40px;border-radius:20px;padding:4px 14px;font-size:14px;font-weight:600}
+.chip{flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:24px;border-radius:6px;font-size:11px;font-weight:700}
+.wrowhead{display:flex;justify-content:flex-end;gap:8px;font-size:11px;color:#33465f;padding:4px 0}.wrowhead span{width:34px;text-align:center}.wrowhead span:last-child{width:38px}
+.wrow{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid #e3ebf6}.wmain{flex:1;min-width:0}.wmain b{display:block;font-size:16px}.wmain small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wq{flex:none;width:38px;text-align:center;font-size:13px;font-weight:700}
 </style>
-<main><header>英語の復習ノート</header>
-<nav aria-label="学習メニュー" id="nav"><button data-tab="home"><span aria-hidden="true">⌂</span>今日</button><button data-tab="quiz"><span aria-hidden="true">✎</span>クイズ</button><button data-tab="words"><span aria-hidden="true">▭</span>単語</button><button data-tab="examples"><span aria-hidden="true">❝</span>例文</button><button data-tab="library"><span aria-hidden="true">☰</span>一覧</button><button data-tab="settings"><span aria-hidden="true">⚙</span>設定</button></nav>
+<main><header><span>英語の復習ノート</span><select id="book-select" aria-label="単語帳を切り替える" hidden></select></header>
+<nav aria-label="学習メニュー" id="nav"><button data-tab="home"><span aria-hidden="true">⌂</span>今日</button><button data-tab="quiz"><span aria-hidden="true">✎</span>クイズ</button><button data-tab="words"><span aria-hidden="true">▭</span>単語</button><button data-tab="examples"><span aria-hidden="true">❝</span>例文</button><button data-tab="progress"><span aria-hidden="true">▤</span>進捗</button><button data-tab="settings"><span aria-hidden="true">⚙</span>設定</button></nav>
 <section class="panel" id="screen"></section><p id="status" role="status"></p>
 <small id="footer">個人学習用</small></main>
 <script type="application/json" id="duo-content">null</script>
@@ -36,85 +52,146 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 }
 navigator.storage?.persist?.().catch(() => {});
 
-// ---- 教材の読み込み（iPhoneではファイルから取り込み、端末内に保存） ----
-const contentKey = 'duo-content-v1';
+// ---- 保存：復習記録・設定は localStorage（従来どおり）、教材と学習ログは IndexedDB ----
+let persistent = true;
+function load(k, fallback) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; } catch { persistent = false; return fallback; } }
+function store(k, v) { try { if (persistent) localStorage.setItem(k, JSON.stringify(v)); } catch { persistent = false; } }
+const IDB = (() => {
+ let opening = null;
+ function open() {
+  if (!opening) opening = new Promise((resolve, reject) => {
+   if (!('indexedDB' in window)) return reject(new Error('IndexedDBを利用できません'));
+   const req = indexedDB.open('wordbook-study', 1);
+   req.onupgradeneeded = () => { const db = req.result; for (const name of ['content', 'progress']) if (!db.objectStoreNames.contains(name)) db.createObjectStore(name); };
+   req.onsuccess = () => resolve(req.result);
+   req.onerror = () => reject(req.error);
+  });
+  return opening;
+ }
+ async function run(name, mode, fn) {
+  const db = await open();
+  return new Promise((resolve, reject) => {
+   const t = db.transaction(name, mode), r = fn(t.objectStore(name));
+   let out; if (r) r.onsuccess = () => { out = r.result; };
+   t.oncomplete = () => resolve(out); t.onerror = () => reject(t.error); t.onabort = () => reject(t.error || new Error('保存できませんでした'));
+  });
+ }
+ return {
+  get: (name, key) => run(name, 'readonly', s => s.get(key)),
+  put: (name, key, value) => run(name, 'readwrite', s => s.put(value, key)),
+  async all(name) { const keys = await run(name, 'readonly', s => s.getAllKeys()); const vals = await run(name, 'readonly', s => s.getAll()); return keys.map((k, i) => [k, vals[i]]); }
+ };
+})();
+
+// ---- 教材（本） ----
+const legacyContentKey = 'duo-content-v1', activeBookKey = 'wb-active-book-v1';
 function validContent(c) { return c && Array.isArray(c.sections) && c.sections.length > 0 && Array.isArray(c.vocabulary) && c.sections.every(s => Array.isArray(s.examples)); }
-let embedded = null, imported = null;
-try { embedded = JSON.parse(document.querySelector('#duo-content').textContent || 'null'); } catch {}
-try { imported = JSON.parse(localStorage.getItem(contentKey) || 'null'); } catch {}
-// 教材入りのHTML（Mac用）は埋め込みを優先し、端末に残った古い取り込み教材で上書きしない。配信版（埋め込みなし）は取り込み教材を使う。
-const duo = validContent(embedded) ? embedded : validContent(imported) ? imported : null;
-const contentSource = duo === embedded ? 'embedded' : 'imported';
+function validateContent(data) {
+ if (!validContent(data)) throw new Error('形式が違います');
+ const vocab = new Set(data.vocabulary.map(v => v.id));
+ const senses = new Set(data.vocabulary.flatMap(v => (v.senses || []).map(s => s.id)));
+ for (const s of data.sections) for (const e of s.examples) for (const r of e.vocabularyRefs || []) {
+  if (!vocab.has(r.id)) throw new Error('語句 '+r.id+' が見つかりません');
+  if (!senses.has(r.senseId)) throw new Error('語義 '+r.senseId+' が見つかりません');
+ }
+}
+// 本のID：source.id。DUOは従来のJSONにidがないため duo3 とみなす
+function bookIdOf(c) {
+ const raw = c.source?.id || (/duo/i.test(c.source?.title || '') ? 'duo3' : c.source?.title || 'book');
+ return String(raw).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'book';
+}
+// DUOは既存の保存キーをそのまま使い、学習履歴を引き継ぐ。ほかの本は wb-<id>- で分ける
+function keysFor(id) {
+ return id === 'duo3' ? { cards: 'duo-cards-v1', settings: 'duo-study-settings-v1', daily: 'duo-study-daily-v1' }
+  : { cards: 'wb-'+id+'-cards-v1', settings: 'wb-'+id+'-settings-v1', daily: 'wb-'+id+'-daily-v1' };
+}
+let idbError = null;
+async function loadBooks() {
+ const list = new Map();
+ try {
+  // 旧版が localStorage に保存した教材を IndexedDB へ移す（読み戻して確認できてから localStorage 側を消す）
+  const legacy = load(legacyContentKey, null);
+  if (validContent(legacy)) {
+   const id = bookIdOf(legacy);
+   if (!validContent(await IDB.get('content', id))) await IDB.put('content', id, legacy);
+   if (validContent(await IDB.get('content', id))) { try { localStorage.removeItem(legacyContentKey); } catch {} }
+  }
+  for (const [id, data] of await IDB.all('content')) if (validContent(data)) list.set(id, { id, data, source: 'imported' });
+ } catch (e) {
+  idbError = e;
+  const legacy = load(legacyContentKey, null);
+  if (validContent(legacy)) list.set(bookIdOf(legacy), { id: bookIdOf(legacy), data: legacy, source: 'imported' });
+ }
+ // 教材入りのHTML（Mac用）は埋め込みを優先する
+ let emb = null; try { emb = JSON.parse(document.querySelector('#duo-content').textContent || 'null'); } catch {}
+ for (const data of Array.isArray(emb) ? emb : emb ? [emb] : []) if (validContent(data)) list.set(bookIdOf(data), { id: bookIdOf(data), data, source: 'embedded' });
+ return [...list.values()];
+}
 function importButton(label) { return '<label class="filebtn">'+label+'<input type="file" id="content-file"></label>'; }
 async function importContent(file) {
  try {
   const data = JSON.parse(await file.text());
-  if (!validContent(data)) throw new Error('形式が違います');
-  const vocab = new Set(data.vocabulary.map(v => v.id));
-  const senses = new Set(data.vocabulary.flatMap(v => (v.senses || []).map(s => s.id)));
-  for (const s of data.sections) for (const e of s.examples) for (const r of e.vocabularyRefs || []) {
-   if (!vocab.has(r.id)) throw new Error('語句 '+r.id+' が見つかりません');
-   if (!senses.has(r.senseId)) throw new Error('語義 '+r.senseId+' が見つかりません');
-  }
-  try { localStorage.setItem(contentKey, JSON.stringify(data)); } catch { throw new Error('端末の保存容量が足りません'); }
+  validateContent(data);
+  const id = bookIdOf(data);
+  if (books.some(b => b.id === id && b.source === 'embedded')) throw new Error('この本はこのファイルに埋め込まれています');
+  if (idbError) throw new Error('この端末では教材を保存できません（'+idbError.message+'）');
+  await IDB.put('content', id, data);
+  if (!validContent(await IDB.get('content', id))) throw new Error('保存を確認できませんでした');
+  store(activeBookKey, id);
   location.reload();
- } catch (error) { status.textContent = '読み込めませんでした（'+error.message+'）。duo-study-data.json を選んでください。'; }
-}
-document.addEventListener('change', event => {
- if (event.target.id === 'content-file' && event.target.files[0]) importContent(event.target.files[0]);
- if (event.target.id === 'range-from' || event.target.id === 'range-to') {
-  let from = Number(document.querySelector('#range-from').value), to = Number(document.querySelector('#range-to').value);
-  // 開始を終了より後ろにしたら終了を合わせる（終了を開始より前にしたら開始を合わせる）
-  if (from > to) { if (event.target.id === 'range-from') to = from; else from = to; }
-  setRange(from, to); render();
- }
-});
-document.addEventListener('input', event => {
- if (event.target.id === 'lib-search') { libQuery = event.target.value; libLimit = 100; renderLibraryResults(); }
-});
-if (!duo) {
- document.querySelector('#nav').hidden = true;
- screen.innerHTML = '<h1>教材を読み込む</h1><p>Macの duo フォルダにある <strong>duo-study-data.json</strong> を選んでください（iCloud Drive、またはAirDropで「ファイル」に保存したもの）。</p><p class="muted">教材はこのiPhoneの中にだけ保存され、読み込み後は通信がなくても使えます。</p>'+importButton('ファイルを選ぶ');
- throw new Error('教材が未読み込みです');
+ } catch (error) { status.textContent = '読み込めませんでした（'+error.message+'）。教材のJSONファイルを選んでください。'; }
 }
 
-// ---- 教材 ----
-const vocabulary = new Map(duo.vocabulary.map(item => [item.id, item]));
-const examples = duo.sections.flatMap(section => section.examples.map(example => ({ ...example, section })));
-const wordCards = examples.flatMap(example => example.vocabularyRefs.map(ref => {
- const item = vocabulary.get(ref.id);
- return { id: ref.id + ':' + ref.senseId, item, sense: item.senses.find(s => s.id === ref.senseId), surface: ref.surface, example };
-}));
-const wordById = new Map(wordCards.map(card => [card.id, card]));
-const exampleById = new Map(examples.map(example => [example.id, example]));
-const sectionLabel = (s, i) => s.title || 'SECTION '+(i+1);
-const contentSummary = sectionLabel(duo.sections[0], 0) + (duo.sections.length > 1 ? '〜' + sectionLabel(duo.sections[duo.sections.length-1], duo.sections.length-1) : '') + '（'+duo.sections.length+'セクション · 例文' + examples.length + ' · 語句' + wordCards.length + '）';
-document.querySelector('#footer').textContent = '個人学習用 · DUO 3.0 ' + contentSummary;
+// ---- 現在の本の状態 ----
+let books = [], book = null, duo = null, bookId = null, K = null, contentSource = null;
+let vocabulary, examples, wordCards, wordById, exampleById, sectionIndex, sectionWords, quizEntries;
+let reviews, settings, progress, log = null, scopeCache = null;
+const sectionLabel = (s, i) => s.title || unitOf()+' '+(i+1);
+function unitOf() { return duo.source?.unitLabel || (duo.sections[0]?.title || '').replace(/\s*\d+.*$/, '') || 'SECTION'; }
+function bookTitle(b = book) { return b.data.source?.title || b.id; }
+function contentSummary() { return sectionLabel(duo.sections[0], 0) + (duo.sections.length > 1 ? '〜' + sectionLabel(duo.sections[duo.sections.length-1], duo.sections.length-1) : '') + '（'+duo.sections.length+'区切り · 例文' + examples.length + ' · 語句' + wordCards.length + '）'; }
 
-// ---- 保存（IDで記録。旧サンプルの記録キーには触れない） ----
-let persistent = true;
-function load(k, fallback) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; } catch { persistent = false; return fallback; } }
-function store(k, v) { try { if (persistent) localStorage.setItem(k, JSON.stringify(v)); } catch { persistent = false; } }
-const cardsKey = 'duo-cards-v1', settingsKey = 'duo-study-settings-v1', progressKey = 'duo-study-daily-v1';
-const reviews = { 'word-en-ja': {}, 'word-ja-en': {}, example: {}, ...load(cardsKey, {}) };
-let settings = { dailyQuiz: 20, roundQuiz: 5, ...load(settingsKey, {}) };
-let progress = load(progressKey, {});
-// ---- 学習範囲（セクション選択。設定に from/to を追加するだけで、復習記録の形式は変えない） ----
-const sectionIndex = new Map(duo.sections.map((s, i) => [s, i]));
+async function initBook(b) {
+ book = b; duo = b.data; bookId = b.id; K = keysFor(b.id); contentSource = b.source;
+ vocabulary = new Map(duo.vocabulary.map(item => [item.id, item]));
+ examples = duo.sections.flatMap(section => section.examples.map(example => ({ ...example, section })));
+ wordCards = examples.flatMap(example => (example.vocabularyRefs || []).map(ref => {
+  const item = vocabulary.get(ref.id);
+  return { id: ref.id + ':' + ref.senseId, item, sense: item.senses.find(s => s.id === ref.senseId), surface: ref.surface, example };
+ }));
+ wordById = new Map(wordCards.map(card => [card.id, card]));
+ exampleById = new Map(examples.map(example => [example.id, example]));
+ sectionIndex = new Map(duo.sections.map((s, i) => [s, i]));
+ sectionWords = duo.sections.map(() => []); wordCards.forEach(c => sectionWords[sectionIndex.get(c.example.section)].push(c));
+ quizEntries = wordCards.map(c => [c.item.headword, c.sense.meaning]);
+ reviews = { 'word-en-ja': {}, 'word-ja-en': {}, example: {}, ...load(K.cards, {}) };
+ settings = { dailyQuiz: 20, roundQuiz: 5, ...load(K.settings, {}) };
+ progress = load(K.daily, {});
+ log = { v: 1, days: {}, items: {}, ex: {} };
+ try { const saved = await IDB.get('progress', bookId); if (saved && saved.days) log = { v: 1, items: {}, ex: {}, ...saved }; } catch {}
+ scopeCache = null;
+ wordQueue = []; wordPos = 0; exQueue = []; exPos = 0; quizOrder = []; libLimit = 100; libQuery = ''; progView = 'calendar'; progSection = 0; progMonth = null; progDay = null;
+ store(activeBookKey, bookId);
+ document.querySelector('#footer').textContent = '個人学習用 · ' + bookTitle() + ' ' + contentSummary();
+ const sel = document.querySelector('#book-select');
+ sel.innerHTML = books.map(x => '<option value="'+esc(x.id)+'"'+(x.id===bookId?' selected':'')+'>'+esc(bookTitle(x))+'</option>').join('');
+ sel.hidden = false;
+}
+
+// ---- 学習範囲（セクション選択） ----
 function rangeBounds() {
  const n = duo.sections.length, r = settings.range || {};
  let from = Math.min(Math.max(1, r.from|0 || 1), n), to = Math.min(Math.max(1, r.to|0 || n), n);
  if (from > to) [from, to] = [to, from];
  return [from, to];
 }
-let scopeCache = null;
 function scope() {
  const [from, to] = rangeBounds(), key = from+'-'+to;
  if (scopeCache?.key !== key) {
   const inRange = s => { const i = sectionIndex.get(s) + 1; return i >= from && i <= to; };
   const words = [], wordIdx = [];
   wordCards.forEach((c, i) => { if (inRange(c.example.section)) { words.push(c); wordIdx.push(i); } });
-  scopeCache = { key, from, to, words, wordIdx, examples: examples.filter(e => inRange(e.section)), label: from === to ? sectionLabel(duo.sections[from-1], from-1) : sectionLabel(duo.sections[from-1], from-1)+'〜'+sectionLabel(duo.sections[to-1], to-1).replace(/^SECTION /, '') };
+  scopeCache = { key, from, to, words, wordIdx, examples: examples.filter(e => inRange(e.section)), label: from === to ? sectionLabel(duo.sections[from-1], from-1) : sectionLabel(duo.sections[from-1], from-1)+'〜'+sectionLabel(duo.sections[to-1], to-1).replace(new RegExp('^'+unitOf().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')+'\\s*'), '') };
  }
  return scopeCache;
 }
@@ -122,19 +199,22 @@ function rangeBar(editable) {
  const s = scope();
  if (!editable) return '<div class="range"><span>範囲：<strong>'+esc(s.label)+'</strong> <span class="muted">（語句'+s.words.length+' · 例文'+s.examples.length+'）</span></span><button data-tab="settings" style="min-height:36px;padding:4px 12px">変更</button></div>';
  const opts = sel => duo.sections.map((sec, i) => '<option value="'+(i+1)+'"'+(i+1===sel?' selected':'')+'>'+(i+1)+'</option>').join('');
- return '<div class="range"><span>範囲 SECTION</span><select id="range-from" aria-label="開始セクション">'+opts(s.from)+'</select><span>〜</span><select id="range-to" aria-label="終了セクション">'+opts(s.to)+'</select><button data-range="all" style="min-height:40px;padding:4px 12px">全範囲</button><span class="muted">語句'+s.words.length+' · 例文'+s.examples.length+'</span></div>';
+ return '<div class="range"><span>範囲 '+esc(unitOf())+'</span><select id="range-from" aria-label="開始">'+opts(s.from)+'</select><span>〜</span><select id="range-to" aria-label="終了">'+opts(s.to)+'</select><button data-range="all" style="min-height:40px;padding:4px 12px">全範囲</button><span class="muted">語句'+s.words.length+' · 例文'+s.examples.length+'</span></div>';
 }
 function setRange(from, to) {
- settings.range = { from, to }; store(settingsKey, settings);
+ settings.range = { from, to }; store(K.settings, settings);
  wordQueue = []; wordPos = 0; exQueue = []; exPos = 0; libLimit = 100;
 }
-function today() { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+
+function dateKey(d) { return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function today() { return dateKey(new Date()); }
+function parseDay(k) { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); }
 function todayProgress() { if (progress.date !== today()) progress = { date: today(), answered: 0, correct: 0 }; return progress; }
 function clampSetting(n, max) { return Math.min(Math.max(1, n|0), max); }
 function dailyGoal() { return clampSetting(settings.dailyQuiz, 999); }
 function roundSize() { return clampSetting(settings.roundQuiz, wordCards.length); }
 function isDue(deck, id) { const t = reviews[deck][id]; return !t || t <= Date.now(); }
-function countAnswer(ok) { const p = todayProgress(); p.answered++; if (ok) p.correct++; store(progressKey, p); }
+function countAnswer(ok) { const p = todayProgress(); p.answered++; if (ok) p.correct++; store(K.daily, p); }
 function shuffled(values) { const r = [...values]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
 function speak(text, rate = 1) {
  if (!window.speechSynthesis) { status.textContent = 'このブラウザーでは読み上げを利用できません。'; return; }
@@ -145,11 +225,60 @@ function speak(text, rate = 1) {
  window.speechSynthesis.speak(speech);
 }
 
+// ---- 学習ログ（進捗用。日別と語句別。IndexedDB に本ごとに保存） ----
+let saveTimer = null;
+function dayLog() { const t = today(); return log.days[t] ||= { q: 0, c: 0, cards: 0, nw: 0, secs: {} }; }
+function touchSection(sec) { const d = dayLog(), i = sectionIndex.get(sec) + 1; d.secs[i] = (d.secs[i] || 0) + 1; }
+function logWord(card, kind, value) {
+ const it = log.items[card.id] ||= { n: 0 };
+ if (!it.n) dayLog().nw++;
+ it.n++; it.last = today();
+ if (kind === 'quiz') it.q = [...(it.q || []), value ? 1 : 0].slice(-5); else (it.g ||= {})[kind] = value;
+ touchSection(card.example.section);
+}
+function logExample(ex) { const e = log.ex[ex.id] ||= { n: 0 }; e.n++; e.last = today(); touchSection(ex.section); }
+function saveLog() { clearTimeout(saveTimer); saveTimer = setTimeout(flushLog, 300); }
+async function flushLog() { clearTimeout(saveTimer); if (!log || !bookId) return; try { await IDB.put('progress', bookId, log); } catch { status.textContent = '進捗の記録を保存できませんでした。'; } }
+addEventListener('pagehide', flushLog);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushLog(); });
+
+// 状態：未着手 u / 学習中 l / 習得 m（英→日・日→英とも直近が「できた」）。苦手は別の印（直近5回のクイズで正答率40%以下、2回以上）
+function dirStatus(card, dir) { const g = log.items[card.id]?.g?.[dir]; if (g === 7) return 'm'; return g || reviews[dir === 'enja' ? 'word-en-ja' : 'word-ja-en'][card.id] ? 'l' : 'u'; }
+function wordStatus(card) {
+ const it = log.items[card.id];
+ if (!(it?.n > 0) && !reviews['word-en-ja'][card.id] && !reviews['word-ja-en'][card.id]) return 'u';
+ return it?.g?.enja === 7 && it?.g?.jaen === 7 ? 'm' : 'l';
+}
+function isWeak(card) { const q = log.items[card.id]?.q || []; if (q.length < 2) return false; return q.reduce((a, b) => a + b, 0) * 5 <= q.length * 2; }
+function countOf(card) { return log.items[card.id]?.n || 0; }
+function exDone(ex) { return (log.ex[ex.id]?.n || 0) > 0 || !!reviews.example[ex.id]; }
+function lapsOf(cards) { let m = Infinity; for (const c of cards) { const n = countOf(c); if (n < m) m = n; if (!m) return 0; } return cards.length ? m : 0; }
+function quizRate(cards) { let ok = 0, n = 0; for (const c of cards) { const q = log.items[c.id]?.q; if (q) { n += q.length; ok += q.reduce((a, b) => a + b, 0); } } return n ? Math.round(ok / n * 100) : null; }
+function sectionStats(i) {
+ const cards = sectionWords[i], exs = duo.sections[i].examples;
+ let m = 0, l = 0, u = 0, weak = 0, last = '';
+ for (const c of cards) { const s = wordStatus(c); if (s === 'm') m++; else if (s === 'l') l++; else u++; if (isWeak(c)) weak++; const d = log.items[c.id]?.last; if (d && d > last) last = d; }
+ const days = new Set(Object.entries(log.days).filter(([, v]) => v.secs?.[i+1]).map(([k]) => k)).size;
+ return { total: cards.length, m, l, u, weak, last, laps: lapsOf(cards), ex: exs.filter(e => exDone(exampleById.get(e.id))).length, exTotal: exs.length, rate: quizRate(cards), days };
+}
+function activeDay(k) { const x = log.days[k]; return !!x && (x.q + x.cards) > 0; }
+function streakNow() { const d = new Date(); if (!activeDay(dateKey(d))) d.setDate(d.getDate() - 1); let n = 0; while (activeDay(dateKey(d))) { n++; d.setDate(d.getDate() - 1); } return n; }
+function streakBest() {
+ let best = 0, cur = 0, prev = null;
+ for (const k of Object.keys(log.days).filter(activeDay).sort()) {
+  const p = prev && parseDay(prev); if (p) p.setDate(p.getDate() + 1);
+  cur = p && dateKey(p) === k ? cur + 1 : 1; best = Math.max(best, cur); prev = k;
+ }
+ return best;
+}
+const fmtDay = k => { const d = parseDay(k); return (d.getMonth()+1)+'月'+d.getDate()+'日（'+'日月火水木金土'[d.getDay()]+'）'; };
+
 // ---- 状態 ----
-let tab = 'home', listMode = 'words', libLimit = 100, libQuery = '';
+let tab = 'home', libLimit = 100, libQuery = '';
 let wordReversed = false, wordQueue = [], wordPos = 0, wordRevealed = false;
 let exQueue = [], exPos = 0, exRevealed = false;
 let quizMode = 'word', quizReversed = false, quizOrder = [], quizIndex = 0, score = 0, answer = null, quizChoices = [], cloze = null;
+let progView = 'calendar', progMonth = null, progDay = null, progSection = 0, secFilter = 'all', secList = 'words';
 const wordDeck = () => wordReversed ? 'word-ja-en' : 'word-en-ja';
 
 function startWords(all = false) { wordQueue = scope().words.filter(c => all || isDue(wordDeck(), c.id)); wordPos = 0; wordRevealed = false; }
@@ -163,11 +292,10 @@ function wordDetail(card, withExample = true) {
  return '<section class="detail" aria-label="語句の解説"><small>'+esc(card.example.section.title)+' · 例文 '+card.example.number+'</small><p><strong lang="en">'+esc(card.item.headword)+'</strong>'+(ipa ? ' /'+esc(ipa)+'/' : '')+' · '+esc(card.sense.meaning)+'</p><p>'+esc(card.sense.explanation)+'</p>'+(withExample ? '<p lang="en">'+esc(card.example.english)+'</p><p>'+esc(card.example.japanese)+'</p>' : '')+'</section>';
 }
 function termList(example) {
- return '<ul class="terms">'+example.vocabularyRefs.map(r => { const c = wordById.get(r.id+':'+r.senseId); return '<li><strong lang="en">'+esc(c.item.headword)+'</strong> · '+esc(c.sense.meaning)+'</li>'; }).join('')+'</ul>';
+ return '<ul class="terms">'+(example.vocabularyRefs || []).map(r => { const c = wordById.get(r.id+':'+r.senseId); return '<li><strong lang="en">'+esc(c.item.headword)+'</strong> · '+esc(c.sense.meaning)+'</li>'; }).join('')+'</ul>';
 }
 
 // ---- 単語クイズ（4択） ----
-const quizEntries = wordCards.map(c => [c.item.headword, c.sense.meaning]);
 function choicesFor(correct) {
  const side = quizReversed ? 0 : 1;
  const seen = new Set([quizEntries[correct][side]]);
@@ -178,12 +306,12 @@ function choicesFor(correct) {
 // ---- 例文クイズ（穴埋め） ----
 function buildCloze(example) {
  const blanks = [];
- example.vocabularyRefs.filter(r => r.surface).map(r => ({ text: r.surface, start: example.english.indexOf(r.surface), ref: r }))
+ (example.vocabularyRefs || []).filter(r => r.surface).map(r => ({ text: r.surface, start: example.english.indexOf(r.surface), ref: r }))
   .filter(b => b.start >= 0).sort((a, b) => a.start - b.start)
   .forEach(b => { b.end = b.start + b.text.length; if (!blanks.length || b.start >= blanks[blanks.length-1].end) blanks.push(b); });
  const seen = new Set(blanks.map(b => b.text.toLowerCase()));
  const distractors = [];
- for (const s of shuffled(examples.filter(e => e !== example).flatMap(e => e.vocabularyRefs.map(r => r.surface).filter(Boolean)))) {
+ for (const s of shuffled(examples.filter(e => e !== example).flatMap(e => (e.vocabularyRefs || []).map(r => r.surface).filter(Boolean)))) {
   if (distractors.length >= 3) break;
   if (!seen.has(s.toLowerCase())) { seen.add(s.toLowerCase()); distractors.push(s); }
  }
@@ -210,6 +338,94 @@ function renderCloze(head) {
  return head+'<p class="ja-big">'+esc(example.japanese)+'</p><p class="cloze" lang="en">'+html+'</p>'+chips+result;
 }
 
+// ---- 進捗画面 ----
+const STATUS = { m: ['済', '#174e96', '#fff', '習得'], l: ['中', '#c4d8f2', '#0d2340', '学習中'], u: ['－', '#edf2f8', '#455a75', '未着手'] };
+function shade(v, goal) { return v <= 0 ? ['#edf2f8', '#33465f'] : v < goal / 2 ? ['#c4d8f2', '#182945'] : v < goal ? ['#7ea7dc', '#0d2340'] : v < goal * 1.5 ? ['#2f68b4', '#fff'] : ['#133f7d', '#fff']; }
+function segment() { return '<div class="seg" role="tablist"><button data-prog="calendar" aria-pressed="'+(progView==='calendar')+'">カレンダー</button><button data-prog="content" aria-pressed="'+(progView!=='calendar')+'">コンテンツ</button></div>'; }
+function renderCalendar() {
+ const goal = dailyGoal(), now = new Date(), t = today();
+ if (!progMonth) progMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+ if (!progDay) progDay = t;
+ const y = progMonth.getFullYear(), mo = progMonth.getMonth(), days = new Date(y, mo + 1, 0).getDate();
+ const mk = y+'-'+String(mo+1).padStart(2,'0');
+ const monthKeys = Object.keys(log.days).filter(k => k.startsWith(mk) && activeDay(k));
+ const monthQ = monthKeys.reduce((a, k) => a + log.days[k].q, 0);
+ const isThisMonth = y === now.getFullYear() && mo === now.getMonth();
+ let cells = '';
+ for (let i = 0; i < new Date(y, mo, 1).getDay(); i++) cells += '<span></span>';
+ for (let d = 1; d <= days; d++) {
+  const k = mk+'-'+String(d).padStart(2,'0'), x = log.days[k], v = x ? x.q + x.cards : 0, future = k > t;
+  const [bg, fg] = future ? ['#fff', '#5b6f8a'] : shade(v, goal);
+  const border = k === progDay ? '2px solid #d97706' : k === t ? '2px solid #174e96' : future ? '1px dashed #d1ddec' : '0';
+  cells += '<button data-day="'+k+'" '+(future?'disabled':'')+' aria-label="'+(mo+1)+'月'+d+'日 '+v+'回" style="background:'+bg+';color:'+fg+';border:'+border+'">'+d+'</button>';
+ }
+ const sx = log.days[progDay] || { q: 0, c: 0, cards: 0, nw: 0, secs: {} };
+ const secs = Object.keys(sx.secs || {}).map(Number).sort((a, b) => a - b);
+ const secLabel = secs.length ? unitOf() + ' ' + secs.slice(0, 6).join('・') + (secs.length > 6 ? ' ほか' + (secs.length - 6) : '') : '—';
+ const bars = [];
+ for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = dateKey(d), q = log.days[k]?.q || 0; bars.push({ k, q, label: i ? '日月火水木金土'[d.getDay()] : '今日' }); }
+ const top = Math.max(goal * 1.6, ...bars.map(b => b.q), 1);
+ return '<div class="hero"><div><small>連続学習</small><div><span class="big">'+streakNow()+'</span><b> 日</b></div><small>最長 '+streakBest()+'日'+(activeDay(t) ? ' · 今日も学習しました' : ' · 今日も1問でつながります')+'</small></div>'
+  +'<div style="text-align:right"><small>'+(mo+1)+'月の学習日</small><div class="hnum">'+monthKeys.length+'<small> 日</small></div><small>'+(mo+1)+'月の回答</small><div class="hnum">'+monthQ+'<small> 問</small></div></div></div>'
+  +'<div class="card"><div class="calhead"><button data-month="-1" aria-label="前の月">‹</button><strong>'+y+'年'+(mo+1)+'月</strong><button data-month="1" aria-label="次の月" '+(isThisMonth?'disabled':'')+'>›</button></div>'
+  +'<div class="cal wk"><span style="color:#b3261e">日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span style="color:#174e96">土</span></div><div class="cal">'+cells+'</div>'
+  +'<div class="legend">少<i style="background:#edf2f8"></i><i style="background:#c4d8f2"></i><i style="background:#7ea7dc"></i><i style="background:#2f68b4"></i><i style="background:#133f7d"></i>多</div></div>'
+  +'<div class="card"><div class="cardhead"><strong>'+fmtDay(progDay)+'</strong><small>'+(sx.q ? (sx.q >= goal ? '目標達成' : '目標まであと'+(goal - sx.q)+'問') : (sx.cards ? 'カードのみ' : '学習なし'))+'</small></div>'
+  +'<div class="stats"><div class="stat"><small>クイズ</small><b>'+sx.q+'<small>問</small></b><small class="ok-text">'+(sx.q ? '正答率 '+Math.round(sx.c / sx.q * 100)+'%' : '—')+'</small></div><div class="stat"><small>カード</small><b>'+sx.cards+'<small>枚</small></b><small>復習＋新規</small></div><div class="stat"><small>新しく学習</small><b>'+sx.nw+'<small>語</small></b><small>初めての語</small></div></div>'
+  +'<p class="muted" style="margin:10px 0 0">学習した範囲：'+esc(secLabel)+'</p></div>'
+  +'<div class="card"><div class="cardhead"><strong>直近7日のクイズ</strong><small>1日の目標 '+goal+'問</small></div><div class="week"><i class="goal" style="bottom:'+(goal / top * 100)+'%"></i>'
+  +bars.map(b => '<div><small>'+b.q+'</small><span style="height:'+(b.q / top * 100)+'%;background:'+(b.q >= goal ? '#174e96' : '#9eb6d3')+'"></span></div>').join('')+'</div><div class="weeklabels">'+bars.map(b => '<small>'+b.label+'</small>').join('')+'</div></div>';
+}
+function renderContent() {
+ const all = wordCards, n = all.length;
+ let m = 0, l = 0, reps = 0;
+ for (const c of all) { const s = wordStatus(c); if (s === 'm') m++; else if (s === 'l') l++; reps += countOf(c); }
+ for (const e of Object.values(log.ex)) reps += e.n || 0;
+ const u = n - m - l, exN = examples.filter(exDone).length;
+ const since = dateKey(new Date(Date.now() - 29 * 864e5));
+ let q30 = 0, c30 = 0; for (const [k, v] of Object.entries(log.days)) if (k >= since) { q30 += v.q; c30 += v.c; }
+ const pct = x => (x / n * 100).toFixed(1) + '%';
+ const tiles = duo.sections.map((s, i) => {
+  const st = sectionStats(i), p = st.total ? st.m / st.total : 0, touched = st.m + st.l > 0;
+  const [bg, fg, bd] = !touched ? ['#fff', '#455a75', '1px dashed #9eb6d3'] : p < .4 ? ['#c4d8f2', '#0d2340', '0'] : p < .8 ? ['#7ea7dc', '#0d2340', '0'] : ['#174e96', '#fff', '0'];
+  return '<button data-sec="'+i+'" aria-label="'+esc(sectionLabel(s, i))+' 習得率'+Math.round(p*100)+'%、'+st.laps+'周" style="background:'+bg+';color:'+fg+';border:'+(i === progSection ? '2px solid #d97706' : bd)+'"><span>'+(i+1)+'</span><span class="dots">'+'<i></i>'.repeat(Math.min(st.laps, 3))+'</span></button>';
+ }).join('');
+ const st = sectionStats(progSection), w = x => st.total ? (x / st.total * 100) + '%' : '0';
+ return '<div class="bookchips">'+books.map(b => '<button data-book="'+esc(b.id)+'" aria-pressed="'+(b.id===bookId)+'">'+esc(bookTitle(b))+'</button>').join('')+'<button data-tab="settings" aria-label="教材を追加">＋</button></div>'
+  +'<input class="search" id="lib-search" type="search" placeholder="語句・例文を検索" value="'+esc(libQuery)+'" autocomplete="off"><div id="lib-results"></div>'
+  +'<div class="card"><div class="cardhead"><strong>'+esc(bookTitle())+' 全体</strong><small>語句 '+n+'</small></div>'
+  +'<div><span class="pctbig">'+Math.round(m / n * 100)+'%</span> <span class="muted">習得（'+m+'語）</span></div>'
+  +'<div class="bar"><span style="width:'+pct(m)+';background:#174e96"></span><span style="width:'+pct(l)+';background:#7ea7dc"></span></div>'
+  +'<div class="legend3"><span><i style="background:#174e96"></i>習得 '+m+'</span><span><i style="background:#7ea7dc"></i>学習中 '+l+'</span><span><i style="background:#edf2f8;border:1px solid #c4d1e2"></i>未着手 '+u+'</span></div>'
+  +'<div class="stats" style="margin-top:10px"><div class="stat"><small>学習回数</small><b>'+reps.toLocaleString()+'<small>回</small></b></div><div class="stat"><small>例文</small><b>'+exN+'<small> / '+examples.length+'</small></b></div><div class="stat"><small>正答率</small><b>'+(q30 ? Math.round(c30 / q30 * 100) : '—')+'<small>'+(q30 ? '%' : '')+'</small></b></div></div></div>'
+  +'<div class="card"><div class="cardhead"><strong>'+esc(unitOf())+'別</strong><small>色＝習得率 · 点＝周回数</small></div><div class="secgrid">'+tiles+'</div>'
+  +'<div class="legend3" style="margin-top:8px"><span><i style="background:#fff;border:1px dashed #9eb6d3"></i>未着手</span><span><i style="background:#c4d8f2"></i>〜40%</span><span><i style="background:#7ea7dc"></i>〜80%</span><span><i style="background:#174e96"></i>80%〜</span></div>'
+  +'<p class="muted" style="margin:6px 0 0"><span class="dots" style="display:inline-flex;color:#182945"><i></i><i></i></span> ＝2周（その範囲の全語を2回ずつ学習）</p></div>'
+  +'<div class="card selcard"><div class="cardhead"><strong style="font-size:18px">'+esc(sectionLabel(duo.sections[progSection], progSection))+'</strong><small>最終学習 '+(st.last ? fmtDay(st.last).replace(/（.*/, '') : '—')+'</small></div>'
+  +'<div><span class="pctbig" style="font-size:28px">'+(st.laps || st.m + st.l ? st.laps+'周' : '未学習')+'</span> <span class="muted">'+(st.laps || st.m + st.l ? (st.laps+1)+'周目の途中 · 学習した日 '+st.days+'日' : 'まだ1周していません')+'</span></div>'
+  +'<div class="bar"><span style="width:'+w(st.m)+';background:#174e96"></span><span style="width:'+w(st.l)+';background:#7ea7dc"></span></div>'
+  +'<p style="margin:0 0 4px">語句 '+st.total+' · 習得 '+st.m+' · 学習中 '+st.l+' · 未着手 '+st.u+'</p><p class="muted" style="margin:0 0 10px">例文 '+st.ex+' / '+st.exTotal+'文 · クイズ正答率 '+(st.rate === null ? '—' : st.rate+'%')+'</p>'
+  +'<div class="row" style="display:grid;grid-template-columns:1fr 1fr"><button data-prog="section">語句を見る</button><button class="primary" data-study="'+progSection+'">ここを学習</button></div></div>';
+}
+function renderSection() {
+ const i = progSection, s = duo.sections[i], st = sectionStats(i), cards = sectionWords[i];
+ const filters = [['all', 'すべて '+st.total], ['u', '未着手 '+st.u], ['l', '学習中 '+st.l], ['m', '習得 '+st.m], ['w', '苦手 '+st.weak]];
+ const rows = cards.filter(c => secFilter === 'all' || (secFilter === 'w' ? isWeak(c) : wordStatus(c) === secFilter));
+ const chip = (st2, label) => { const x = STATUS[st2]; return '<span class="chip" role="img" aria-label="'+label+' '+x[3]+'" style="background:'+x[1]+';color:'+x[2]+'">'+x[0]+'</span>'; };
+ const list = secList === 'words'
+  ? '<div class="wrowhead"><span>英→日</span><span>日→英</span><span>クイズ</span></div>' + (rows.map(c => { const q = log.items[c.id]?.q || []; return '<div class="wrow"><div class="wmain"><b lang="en">'+esc(c.item.headword)+'</b><small>'+esc(c.sense.meaning)+' · 例文 '+c.example.number+' · <strong>'+countOf(c)+'回</strong></small></div>'+chip(dirStatus(c, 'enja'), '英→日')+chip(dirStatus(c, 'jaen'), '日→英')+'<span class="wq'+(isWeak(c) ? ' ng-text' : '')+'">'+(q.length ? q.reduce((a, b) => a + b, 0)+'/'+q.length : '－')+'</span></div>'; }).join('') || '<p class="muted">該当なし</p>')
+   + '<p class="muted" style="font-size:12px">回＝カードとクイズで学習した回数 · 済＝習得 · 中＝学習中 · －＝未着手 · クイズ＝直近5回の正答数</p>'
+  : s.examples.map(e => { const ex = exampleById.get(e.id), nEx = log.ex[e.id]?.n || 0; return '<div class="libitem"><p lang="en"><small>'+e.number+'.</small> <strong>'+esc(e.english)+'</strong></p><p>'+esc(e.japanese)+'</p><div class="row"><small class="muted" style="align-self:center">'+(exDone(ex) ? '学習済み · '+nEx+'回' : '未学習')+'</small>'+sayButton(e.english)+'<button data-goex="'+e.id+'">例文カードで練習</button></div></div>'; }).join('');
+ return '<p style="margin:0"><button data-prog="content" style="min-height:40px">‹ '+esc(unitOf())+'別に戻る</button></p>'
+  +'<div class="cardhead" style="margin:12px 0"><h1 style="margin:0">'+esc(sectionLabel(s, i))+'</h1><small>'+(st.laps ? st.laps+'周 · ' : '')+'最終学習 '+(st.last ? fmtDay(st.last).replace(/（.*/, '') : '—')+'</small></div>'
+  +'<div class="stats4"><div class="stat dark"><small>習得</small><b>'+st.m+'</b></div><div class="stat"><small>学習中</small><b>'+st.l+'</b></div><div class="stat"><small>未着手</small><b>'+st.u+'</b></div><div class="stat warn"><small>苦手</small><b>'+st.weak+'</b></div></div>'
+  +'<div class="stats" style="margin:10px 0"><div class="stat"><small>例文</small><b>'+st.ex+'<small> / '+st.exTotal+'文</small></b></div><div class="stat"><small>クイズ正答率</small><b>'+(st.rate === null ? '—' : st.rate+'<small>%</small>')+'</b></div><div class="stat"><small>学習した日</small><b>'+st.days+'<small>日</small></b></div></div>'
+  +'<div class="seg" style="margin-bottom:10px"><button data-seclist="words" aria-pressed="'+(secList==='words')+'">語句 '+cards.length+'</button><button data-seclist="examples" aria-pressed="'+(secList==='examples')+'">例文 '+s.examples.length+'</button></div>'
+  +(secList === 'words' ? '<div class="bookchips">'+filters.map(([k, label]) => '<button data-secfilter="'+k+'" aria-pressed="'+(secFilter===k)+'">'+label+'</button>').join('')+'</div>' : '')
+  +'<div>'+list+'</div>'
+  +(st.weak ? '<p><button class="primary" data-weak="'+i+'" style="width:100%">苦手'+st.weak+'語だけをカードで復習</button></p>' : '');
+}
+
 // ---- 画面 ----
 function render() {
  document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === tab));
@@ -220,7 +436,8 @@ function render() {
   screen.innerHTML = '<h1>今日の学習</h1>'+rangeBar(true)+'<div class="pair">'
    +'<button class="primary" data-act="quiz">クイズ<small>単語4択・例文の穴埋め · 1回'+roundSize()+'問 · 今日 '+p.answered+' / 目標'+goal+'問'+(p.answered>=goal?' · 達成':'')+'</small><span class="progress"><span style="width:'+Math.min(100, p.answered/goal*100)+'%"></span></span></button>'
    +'<button data-act="words">単語カード<small>復習待ち 英→日 '+dueEnJa+'語 · 日→英 '+dueJaEn+'語</small></button>'
-   +'<button data-act="examples">例文カード<small>復習待ち '+sc.examples.filter(e => isDue('example', e.id)).length+' / '+sc.examples.length+'文 · 和訳から英文を思い出す</small></button></div>';
+   +'<button data-act="examples">例文カード<small>復習待ち '+sc.examples.filter(e => isDue('example', e.id)).length+' / '+sc.examples.length+'文 · 和訳から英文を思い出す</small></button>'
+   +'<button data-tab="progress">進捗<small>連続 '+streakNow()+'日 · 今月 '+Object.keys(log.days).filter(k => k.startsWith(today().slice(0, 7)) && activeDay(k)).length+'日学習</small></button></div>';
  } else if (tab === 'words') {
   const card = wordQueue[wordPos];
   const directions = '<div class="row" aria-label="出題方向"><button data-act="en-ja" aria-pressed="'+!wordReversed+'">英語 → 日本語</button><button data-act="ja-en" aria-pressed="'+wordReversed+'">日本語 → 英語</button></div>';
@@ -254,42 +471,45 @@ function render() {
   screen.innerHTML = head+counter+'<h1 class="word" lang="'+(quizReversed?'ja':'en')+'">'+esc(quizEntries[correct][promptIndex])+'</h1><div class="pair">'
    +quizChoices.map(i => '<button data-choice="'+i+'" '+(answer===null?'':'disabled')+(answer!==null&&i===correct?' class="primary"':'')+'>'+esc(quizEntries[i][answerIndex])+'</button>').join('')+'</div>'
    +(answer===null ? '' : '<p role="status" class="'+(answer===correct?'ok-text':'ng-text')+'"><strong>'+(answer===correct ? '正解！' : '不正解：正解は「'+esc(quizEntries[correct][answerIndex])+'」')+'</strong></p>'+wordDetail(wordCards[correct])+'<button class="primary" data-act="advance">次へ</button>');
- } else if (tab === 'library') {
-  const exMode = listMode === 'examples', sc = scope();
-  screen.innerHTML = '<h1>教材一覧</h1>'+rangeBar(true)+'<div class="row"><button data-act="list-words" aria-pressed="'+!exMode+'">単語（'+sc.words.length+'）</button><button data-act="list-examples" aria-pressed="'+exMode+'">例文（'+sc.examples.length+'）</button></div>'
-   +'<input class="search" id="lib-search" type="search" placeholder="検索（英語・日本語・例文番号）" value="'+esc(libQuery)+'" autocomplete="off"><p class="muted" style="margin:0 0 4px"><small>検索は全セクションが対象です。</small></p><div id="lib-results"></div>';
-  renderLibraryResults();
+ } else if (tab === 'progress') {
+  screen.innerHTML = '<h1>進捗</h1>' + (progView === 'section' ? renderSection() : segment() + (progView === 'calendar' ? renderCalendar() : renderContent()));
+  if (progView === 'content') renderLibraryResults();
  } else if (tab === 'settings') {
   const p = todayProgress();
   const stepper = (name, value, max, presets, allLabel) => '<div class="stepper"><button data-step="'+name+'" data-delta="-1" aria-label="1減らす" '+(value<=1?'disabled':'')+'>−</button><output aria-live="polite">'+value+'</output>問<button data-step="'+name+'" data-delta="1" aria-label="1増やす" '+(value>=max?'disabled':'')+'>＋</button></div><div class="row">'+presets.filter((n,i,a)=>n<=max&&a.indexOf(n)===i).map(n=>'<button data-step="'+name+'" data-set="'+n+'" aria-pressed="'+(value===n)+'">'+(allLabel&&n===max?allLabel:n+'問')+'</button>').join('')+'</div>';
-  screen.innerHTML = '<h1>設定</h1><p><strong>学習範囲</strong><br><small>カード・クイズ・一覧の対象セクションです。復習記録は範囲を変えても残ります。</small></p>'+rangeBar(true)+'<hr><p><strong>1回の問題数</strong><br><small>解き終えたら何回でも続けられます。単語クイズは最大'+wordCards.length+'問、例文クイズは最大'+examples.length+'問です。</small></p>'+stepper('roundQuiz', roundSize(), wordCards.length, [5,10,20,wordCards.length], '全問')
+  screen.innerHTML = '<h1>設定</h1><p class="muted" style="margin-top:0">以下は「'+esc(bookTitle())+'」の設定です。</p><p><strong>学習範囲</strong><br><small>カード・クイズの対象です。復習記録は範囲を変えても残ります。</small></p>'+rangeBar(true)+'<hr><p><strong>1回の問題数</strong><br><small>解き終えたら何回でも続けられます。単語クイズは最大'+wordCards.length+'問、例文クイズは最大'+examples.length+'問です。</small></p>'+stepper('roundQuiz', roundSize(), wordCards.length, [5,10,20,wordCards.length], '全問')
    +'<hr><p><strong>1日の目標（目安）</strong><br><small>達成後も続けて解けます。単語・例文クイズの回答数を合計します。</small></p>'+stepper('dailyQuiz', dailyGoal(), 999, [10,20,30,50])
    +'<p class="muted">今日の進捗：'+p.answered+'問回答 · '+p.correct+'問正解</p>'
-   +'<hr><p><strong>教材</strong><br><small>'+esc(contentSummary)+(contentSource==='imported'?'（この端末に保存済み）':'（このファイルに埋め込み）')+'</small></p>'+(contentSource==='imported' ? '<p><small>教材が更新されたら、新しい duo-study-data.json を読み込み直してください。復習記録はそのまま残ります。</small></p>'+importButton('教材ファイルを読み込み直す') : '<p><small>このファイルは教材を埋め込んだMac用です。教材の更新は sync-data.py で行います。</small></p>')
+   +'<hr><p><strong>単語帳</strong><br><small>教材のJSONを読み込むと、本が追加されます（同じ本は更新）。教材はこの端末の中にだけ保存されます。復習記録は本ごとに残ります。</small></p>'
+   +'<div class="booklist">'+books.map(b => { const ex = b.data.sections.reduce((a, s) => a + s.examples.length, 0), w = b.data.sections.reduce((a, s) => a + s.examples.reduce((x, e) => x + (e.vocabularyRefs || []).length, 0), 0); return '<div class="libitem"><p><strong>'+esc(bookTitle(b))+'</strong>'+(b.id===bookId?' <span class="badge">学習中</span>':'')+'</p><p class="muted" style="margin:0">'+b.data.sections.length+'区切り · 例文'+ex+' · 語句'+w+' · '+(b.source==='embedded'?'このファイルに埋め込み':'この端末に保存済み')+'</p></div>'; }).join('')+'</div>'
+   +importButton('教材ファイルを読み込む')
+   +(idbError ? '<p class="ng-text"><small>この端末では教材の保存先（IndexedDB）を使えません：'+esc(idbError.message)+'</small></p>' : '')
    +'<hr><p><strong>オフライン</strong><br>'+(offlineReady ? '<span class="badge">準備完了：通信なしで開けます</span>' : '<span class="badge warn">未準備：HTTPSで一度開くと保存されます</span>')+'</p>';
  }
 }
 
-// 一覧の結果だけを描き直す（検索欄の入力中にフォーカスを失わないように）
+// 検索結果（コンテンツ別の上部）。入力中にフォーカスを失わないよう結果だけを描き直す
 function libraryItems() {
- const q = libQuery.trim().toLowerCase(), exMode = listMode === 'examples';
- if (!q) return exMode ? scope().examples : scope().words;
+ const q = libQuery.trim().toLowerCase();
+ if (!q) return [];
  const num = /^\d+$/.test(q) ? Number(q) : null;
- if (exMode) return examples.filter(e => e.number === num || e.english.toLowerCase().includes(q) || e.japanese.includes(q));
- return wordCards.filter(c => c.example.number === num || c.item.headword.toLowerCase().includes(q) || c.sense.meaning.includes(q) || (c.surface || '').toLowerCase().includes(q));
+ const exs = examples.filter(e => e.number === num || e.english.toLowerCase().includes(q) || e.japanese.includes(q)).map(x => ({ ex: x }));
+ const ws = wordCards.filter(c => c.example.number === num || c.item.headword.toLowerCase().includes(q) || c.sense.meaning.includes(q) || (c.surface || '').toLowerCase().includes(q)).map(x => ({ w: x }));
+ return [...ws, ...exs];
 }
 function renderLibraryResults() {
  const box = document.querySelector('#lib-results'); if (!box) return;
- const items = libraryItems(), exMode = listMode === 'examples', shown = items.slice(0, libLimit);
- const html = shown.map(x => exMode
-  ? '<div class="libitem"><p lang="en"><small>'+esc(x.section.title)+' · '+x.number+'.</small> <strong>'+esc(x.english)+'</strong></p><p>'+esc(x.japanese)+'</p><div class="row">'+sayButton(x.english)+'<button data-goex="'+x.id+'">例文カードで練習</button></div></div>'
-  : '<div class="libitem"><p lang="en"><strong>'+esc(x.item.headword)+'</strong>'+(x.item.pronunciations?.[0]?.ipa ? ' <small>/'+esc(x.item.pronunciations[0].ipa)+'/</small>' : '')+' <small>'+esc(x.example.section.title)+' · 例文 '+x.example.number+'</small></p><p>'+esc(x.sense.meaning)+'</p><div class="row">'+sayButton(x.item.headword)+'<button data-goex="'+x.example.id+'">この例文へ</button></div></div>').join('');
- box.innerHTML = (libQuery.trim() ? '<p class="muted"><small>'+items.length+'件見つかりました</small></p>' : '') + (html || '<p class="muted">該当なし</p>')
-  + (items.length > shown.length ? '<p><button data-act="lib-more">さらに表示（残り'+(items.length-shown.length)+'件）</button></p>' : '');
+ if (!libQuery.trim()) { box.innerHTML = ''; return; }
+ const items = libraryItems(), shown = items.slice(0, libLimit);
+ const html = shown.map(({ w: x, ex }) => ex
+  ? '<div class="libitem"><p lang="en"><small>'+esc(ex.section.title)+' · 例文 '+ex.number+'.</small> <strong>'+esc(ex.english)+'</strong></p><p>'+esc(ex.japanese)+'</p><div class="row">'+sayButton(ex.english)+'<button data-goex="'+ex.id+'">例文カードで練習</button></div></div>'
+  : '<div class="libitem"><p lang="en"><strong>'+esc(x.item.headword)+'</strong>'+(x.item.pronunciations?.[0]?.ipa ? ' <small>/'+esc(x.item.pronunciations[0].ipa)+'/</small>' : '')+' <small>'+esc(x.example.section.title)+' · 例文 '+x.example.number+'</small></p><p>'+esc(x.sense.meaning)+' <small class="muted">· '+STATUS[wordStatus(x)][3]+' · '+countOf(x)+'回</small></p><div class="row">'+sayButton(x.item.headword)+'<button data-goex="'+x.example.id+'">この例文へ</button></div></div>').join('');
+ box.innerHTML = '<div class="card"><p class="muted" style="margin:0"><small>「'+esc(libQuery.trim())+'」'+items.length+'件</small></p>' + (html || '<p class="muted">該当なし</p>')
+  + (items.length > shown.length ? '<p><button data-act="lib-more">さらに表示（残り'+(items.length-shown.length)+'件）</button></p>' : '') + '</div>';
 }
+
 function startQuiz() {
  const sc = scope();
- // 単語は wordCards の添字、例文は examples の添字で持つ（解説表示・選択肢は既存の仕組みのまま）
  const pool = quizMode === 'word' ? sc.wordIdx : sc.examples.map(e => examples.indexOf(e));
  quizOrder = shuffled(pool).slice(0, Math.min(roundSize(), pool.length));
  quizIndex = 0; score = 0; answer = null;
@@ -310,25 +530,52 @@ function navigate(next) {
 }
 function grade(days) {
  const date = new Date(); date.setDate(date.getDate() + days); date.setHours(0,0,0,0);
- if (tab === 'words') { reviews[wordDeck()][wordQueue[wordPos].id] = date.getTime(); wordPos++; wordRevealed = false; }
- else { reviews.example[exQueue[exPos].id] = date.getTime(); exPos++; exRevealed = false; }
- store(cardsKey, reviews);
+ if (tab === 'words') { const card = wordQueue[wordPos]; reviews[wordDeck()][card.id] = date.getTime(); logWord(card, wordReversed ? 'jaen' : 'enja', days); wordPos++; wordRevealed = false; }
+ else { const ex = exQueue[exPos]; reviews.example[ex.id] = date.getTime(); logExample(ex); exPos++; exRevealed = false; }
+ dayLog().cards++; saveLog();
+ store(K.cards, reviews);
  status.textContent = persistent ? '次回の復習日を記録しました。' : 'この画面を開いている間だけ記録します。';
+}
+
+document.addEventListener('change', event => {
+ if (event.target.id === 'content-file' && event.target.files[0]) importContent(event.target.files[0]);
+ if (event.target.id === 'book-select') switchBook(event.target.value);
+ if (event.target.id === 'range-from' || event.target.id === 'range-to') {
+  let from = Number(document.querySelector('#range-from').value), to = Number(document.querySelector('#range-to').value);
+  if (from > to) { if (event.target.id === 'range-from') to = from; else from = to; }
+  setRange(from, to); render();
+ }
+});
+document.addEventListener('input', event => {
+ if (event.target.id === 'lib-search') { libQuery = event.target.value; libLimit = 100; renderLibraryResults(); }
+});
+async function switchBook(id) {
+ const b = books.find(x => x.id === id); if (!b || b.id === bookId) return;
+ await flushLog(); await initBook(b); tab = 'home'; render(); window.scrollTo(0, 0);
 }
 
 document.querySelector('main').addEventListener('click', event => {
  const button = event.target.closest('button');
- if (!button || button.disabled) return;
+ if (!button || button.disabled || !duo) return;
  const d = button.dataset;
  if (d.say !== undefined) { speak(d.say, Number(d.rate || 1)); return; }
  if (d.step) {
   const current = d.step === 'roundQuiz' ? roundSize() : dailyGoal();
   settings[d.step] = d.set ? Number(d.set) : current + Number(d.delta);
-  store(settingsKey, settings); return render();
+  store(K.settings, settings); return render();
  }
  if (d.range === 'all') { setRange(1, duo.sections.length); return render(); }
  if (d.act === 'lib-more') { libLimit += 100; return renderLibraryResults(); }
- if (d.tab) return navigate(d.tab);
+ if (d.book) return switchBook(d.book).then(() => { tab = 'progress'; progView = 'content'; render(); });
+ if (d.tab) { if (d.tab === 'progress' && tab !== 'progress') progView = 'calendar'; return navigate(d.tab); }
+ if (d.prog) { progView = d.prog; if (d.prog === 'section') { secFilter = 'all'; secList = 'words'; } render(); window.scrollTo(0, 0); return; }
+ if (d.day) { progDay = d.day; return render(); }
+ if (d.month) { progMonth = new Date(progMonth.getFullYear(), progMonth.getMonth() + Number(d.month), 1); return render(); }
+ if (d.sec !== undefined) { progSection = Number(d.sec); return render(); }
+ if (d.secfilter) { secFilter = d.secfilter; return render(); }
+ if (d.seclist) { secList = d.seclist; return render(); }
+ if (d.study !== undefined) { const n = Number(d.study) + 1; setRange(n, n); return navigate('words'); }
+ if (d.weak !== undefined) { wordQueue = sectionWords[Number(d.weak)].filter(isWeak); wordPos = 0; wordRevealed = false; tab = 'words'; render(); window.scrollTo(0, 0); return; }
  if (['quiz','words','examples'].includes(d.act)) return navigate(d.act);
  if (d.goex) { exQueue = [exampleById.get(d.goex)]; exPos = 0; exRevealed = false; return navigate('examples'); }
  if (d.act === 'words-all') { startWords(true); return render(); }
@@ -346,17 +593,38 @@ document.querySelector('main').addEventListener('click', event => {
   quizReversed = r; return navigate('quiz');
  }
  if (d.act === 'retry') return navigate('quiz');
- if (d.act === 'list-words' || d.act === 'list-examples') { listMode = d.act === 'list-words' ? 'words' : 'examples'; libLimit = 100; }
- else if (d.choice !== undefined && answer === null) { answer = Number(d.choice); const ok = answer === quizOrder[quizIndex]; if (ok) score++; countAnswer(ok); }
+ if (d.choice !== undefined && answer === null) {
+  answer = Number(d.choice); const ok = answer === quizOrder[quizIndex]; if (ok) score++; countAnswer(ok);
+  logWord(wordCards[quizOrder[quizIndex]], 'quiz', ok); const dl = dayLog(); dl.q++; if (ok) dl.c++; saveLog();
+ }
  else if (d.pool !== undefined && cloze && !cloze.checked) { const i = cloze.filled.indexOf(null); if (i >= 0) cloze.filled[i] = Number(d.pool); }
  else if (d.blank !== undefined && cloze && !cloze.checked) cloze.filled[Number(d.blank)] = null;
- else if (d.act === 'check' && cloze) { cloze.checked = true; const ok = cloze.blanks.every((_, i) => clozeCorrect(i)); if (ok) score++; countAnswer(ok); }
+ else if (d.act === 'check' && cloze) {
+  cloze.checked = true; const ok = cloze.blanks.every((_, i) => clozeCorrect(i)); if (ok) score++; countAnswer(ok);
+  cloze.blanks.forEach((b, i) => { const c = wordById.get(b.ref.id+':'+b.ref.senseId); if (c) logWord(c, 'quiz', clozeCorrect(i)); });
+  logExample(cloze.example); const dl = dayLog(); dl.q++; if (ok) dl.c++; saveLog();
+ }
  else if (d.act === 'advance') { quizIndex++; answer = null; prepareQuestion(); render(); window.scrollTo(0, 0); return; }
  else if (d.days) grade(Number(d.days));
  else if (d.act === 'reveal') wordRevealed = true;
  else if (d.act === 'reveal-ex') exRevealed = true;
  render();
 });
-render();
+
+// ---- 起動 ----
+(async () => {
+ books = await loadBooks();
+ if (!books.length) {
+  document.querySelector('#nav').hidden = true;
+  screen.innerHTML = '<h1>教材を読み込む</h1><p>教材のJSONファイル（例：<strong>duo-study-data.json</strong>）を選んでください（iCloud Drive、またはAirDropで「ファイル」に保存したもの）。</p><p class="muted">教材はこの端末の中にだけ保存され、読み込み後は通信がなくても使えます。</p>'+importButton('ファイルを選ぶ')
+   +(idbError ? '<p class="ng-text"><small>この端末では教材の保存先（IndexedDB）を使えません：'+esc(idbError.message)+'</small></p>' : '');
+  window.__ready = true;
+  return;
+ }
+ const want = load(activeBookKey, null);
+ await initBook(books.find(b => b.id === want) || books.find(b => b.id === 'duo3') || books[0]);
+ render();
+ window.__ready = true;
+})();
 </script>
 </html>
