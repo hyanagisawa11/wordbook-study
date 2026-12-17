@@ -95,9 +95,10 @@ function validateContent(data) {
   if (!senses.has(r.senseId)) throw new Error('語義 '+r.senseId+' が見つかりません');
  }
 }
-// 本のID：source.id。DUOは従来のJSONにidがないため duo3 とみなす
+// 本のID：source.id。idがないJSONは、DUOを duo3、キクタンを kikutan+数字（例 kikutan6000）とみなす
 function bookIdOf(c) {
- const raw = c.source?.id || (/duo/i.test(c.source?.title || '') ? 'duo3' : c.source?.title || 'book');
+ const t = c.source?.title || '', kiku = /キクタン|kikutan/i.test(t) && t.match(/\d{3,}/);
+ const raw = c.source?.id || (/duo/i.test(t) ? 'duo3' : kiku ? 'kikutan' + kiku[0] : t || 'book');
  return String(raw).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'book';
 }
 // DUOは既存の保存キーをそのまま使い、学習履歴を引き継ぐ。ほかの本は wb-<id>- で分ける
@@ -289,7 +290,7 @@ const sayButton = (text, label = '🔊 聞く') => '<button data-say="'+esc(text
 const gradeButtons = '<div class="row"><button data-days="1">忘れた · 明日</button><button data-days="3">迷った · 3日後</button><button class="primary" data-days="7">できた · 7日後</button></div>';
 function wordDetail(card, withExample = true) {
  const ipa = card.item.pronunciations?.[0]?.ipa;
- return '<section class="detail" aria-label="語句の解説"><small>'+esc(card.example.section.title)+' · 例文 '+card.example.number+'</small><p><strong lang="en">'+esc(card.item.headword)+'</strong>'+(ipa ? ' /'+esc(ipa)+'/' : '')+' · '+esc(card.sense.meaning)+'</p><p>'+esc(card.sense.explanation)+'</p>'+(withExample ? '<p lang="en">'+esc(card.example.english)+'</p><p>'+esc(card.example.japanese)+'</p>' : '')+'</section>';
+ return '<section class="detail" aria-label="語句の解説"><small>'+esc(card.example.section.title)+' · 例文 '+card.example.number+'</small><p><strong lang="en">'+esc(card.item.headword)+'</strong>'+(ipa ? ' /'+esc(ipa)+'/' : '')+' · '+esc(card.sense.meaning)+'</p><p>'+esc(card.sense.explanation)+'</p>'+((card.sense.patterns || []).length ? '<p lang="en">'+card.sense.patterns.map(esc).join('<br>')+'</p>' : '')+(withExample ? '<p lang="en">'+esc(card.example.english)+'</p><p>'+esc(card.example.japanese)+'</p>' : '')+'</section>';
 }
 function termList(example) {
  return '<ul class="terms">'+(example.vocabularyRefs || []).map(r => { const c = wordById.get(r.id+':'+r.senseId); return '<li><strong lang="en">'+esc(c.item.headword)+'</strong> · '+esc(c.sense.meaning)+'</li>'; }).join('')+'</ul>';
@@ -297,9 +298,10 @@ function termList(example) {
 
 // ---- 単語クイズ（4択） ----
 function choicesFor(correct) {
- const side = quizReversed ? 0 : 1;
+ const side = quizReversed ? 0 : 1, promptSide = 1 - side;
  const seen = new Set([quizEntries[correct][side]]);
- const distractors = shuffled(quizEntries.map((_, i) => i)).filter(i => { if (seen.has(quizEntries[i][side])) return false; seen.add(quizEntries[i][side]); return true; });
+ // 問題文と同じ語・同じ訳を持つ別の語は、正解が2つになるので選択肢に入れない
+ const distractors = shuffled(quizEntries.map((_, i) => i)).filter(i => { if (seen.has(quizEntries[i][side]) || quizEntries[i][promptSide] === quizEntries[correct][promptSide]) return false; seen.add(quizEntries[i][side]); return true; });
  return shuffled([correct, ...distractors.slice(0, 3)]);
 }
 
