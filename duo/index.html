@@ -18,6 +18,7 @@
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}.chips button{border-radius:22px;font-family:Georgia,serif;box-shadow:0 2px 0 #c7d6ea}.ok-text{color:#1d7a3e}.ng-text{color:#b3261e}
 .terms{margin:0;padding:0;list-style:none}.terms li{padding:6px 0;border-top:1px solid #d9e4f1}.terms li:first-child{border-top:0}
 .filebtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:12px;background:#174e96;color:#fff;font-weight:600;cursor:pointer}.filebtn input{position:absolute;width:1px;height:1px;opacity:0}.badge{display:inline-block;padding:2px 10px;border-radius:12px;background:#e9f6ee;color:#1d7a3e;font-size:14px}.badge.warn{background:#fdf3e1;color:#8a5300}
+.range{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px;font-size:15px}.range select{font:inherit;font-size:16px;min-height:40px;padding:4px 6px;border:1px solid #9eb6d3;border-radius:10px;background:#fff;color:#182945}.range .muted{font-size:14px}.search{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid #9eb6d3;border-radius:12px;margin:12px 0 4px}.libitem{border-top:1px solid #d9e4f1;padding:10px 0}.libitem p{margin:0 0 6px}
 </style>
 <main><header>英語の復習ノート</header>
 <nav aria-label="学習メニュー" id="nav"><button data-tab="home"><span aria-hidden="true">⌂</span>今日</button><button data-tab="quiz"><span aria-hidden="true">✎</span>クイズ</button><button data-tab="words"><span aria-hidden="true">▭</span>単語</button><button data-tab="examples"><span aria-hidden="true">❝</span>例文</button><button data-tab="library"><span aria-hidden="true">☰</span>一覧</button><button data-tab="settings"><span aria-hidden="true">⚙</span>設定</button></nav>
@@ -41,20 +42,36 @@ function validContent(c) { return c && Array.isArray(c.sections) && c.sections.l
 let embedded = null, imported = null;
 try { embedded = JSON.parse(document.querySelector('#duo-content').textContent || 'null'); } catch {}
 try { imported = JSON.parse(localStorage.getItem(contentKey) || 'null'); } catch {}
-const duo = validContent(imported) ? imported : validContent(embedded) ? embedded : null;
-const contentSource = duo === imported ? 'imported' : 'embedded';
+// 教材入りのHTML（Mac用）は埋め込みを優先し、端末に残った古い取り込み教材で上書きしない。配信版（埋め込みなし）は取り込み教材を使う。
+const duo = validContent(embedded) ? embedded : validContent(imported) ? imported : null;
+const contentSource = duo === embedded ? 'embedded' : 'imported';
 function importButton(label) { return '<label class="filebtn">'+label+'<input type="file" id="content-file"></label>'; }
 async function importContent(file) {
  try {
   const data = JSON.parse(await file.text());
   if (!validContent(data)) throw new Error('形式が違います');
   const vocab = new Set(data.vocabulary.map(v => v.id));
-  for (const s of data.sections) for (const e of s.examples) for (const r of e.vocabularyRefs) if (!vocab.has(r.id)) throw new Error('語句 '+r.id+' が見つかりません');
-  localStorage.setItem(contentKey, JSON.stringify(data));
+  const senses = new Set(data.vocabulary.flatMap(v => (v.senses || []).map(s => s.id)));
+  for (const s of data.sections) for (const e of s.examples) for (const r of e.vocabularyRefs || []) {
+   if (!vocab.has(r.id)) throw new Error('語句 '+r.id+' が見つかりません');
+   if (!senses.has(r.senseId)) throw new Error('語義 '+r.senseId+' が見つかりません');
+  }
+  try { localStorage.setItem(contentKey, JSON.stringify(data)); } catch { throw new Error('端末の保存容量が足りません'); }
   location.reload();
  } catch (error) { status.textContent = '読み込めませんでした（'+error.message+'）。duo-study-data.json を選んでください。'; }
 }
-document.addEventListener('change', event => { if (event.target.id === 'content-file' && event.target.files[0]) importContent(event.target.files[0]); });
+document.addEventListener('change', event => {
+ if (event.target.id === 'content-file' && event.target.files[0]) importContent(event.target.files[0]);
+ if (event.target.id === 'range-from' || event.target.id === 'range-to') {
+  let from = Number(document.querySelector('#range-from').value), to = Number(document.querySelector('#range-to').value);
+  // 開始を終了より後ろにしたら終了を合わせる（終了を開始より前にしたら開始を合わせる）
+  if (from > to) { if (event.target.id === 'range-from') to = from; else from = to; }
+  setRange(from, to); render();
+ }
+});
+document.addEventListener('input', event => {
+ if (event.target.id === 'lib-search') { libQuery = event.target.value; libLimit = 100; renderLibraryResults(); }
+});
 if (!duo) {
  document.querySelector('#nav').hidden = true;
  screen.innerHTML = '<h1>教材を読み込む</h1><p>Macの duo フォルダにある <strong>duo-study-data.json</strong> を選んでください（iCloud Drive、またはAirDropで「ファイル」に保存したもの）。</p><p class="muted">教材はこのiPhoneの中にだけ保存され、読み込み後は通信がなくても使えます。</p>'+importButton('ファイルを選ぶ');
@@ -70,7 +87,9 @@ const wordCards = examples.flatMap(example => example.vocabularyRefs.map(ref => 
 }));
 const wordById = new Map(wordCards.map(card => [card.id, card]));
 const exampleById = new Map(examples.map(example => [example.id, example]));
-document.querySelector('#footer').textContent = '個人学習用 · DUO 3.0 ' + duo.sections.map(s => s.title).filter(Boolean).join('・') + '（例文' + examples.length + ' · 語句' + wordCards.length + '）';
+const sectionLabel = (s, i) => s.title || 'SECTION '+(i+1);
+const contentSummary = sectionLabel(duo.sections[0], 0) + (duo.sections.length > 1 ? '〜' + sectionLabel(duo.sections[duo.sections.length-1], duo.sections.length-1) : '') + '（'+duo.sections.length+'セクション · 例文' + examples.length + ' · 語句' + wordCards.length + '）';
+document.querySelector('#footer').textContent = '個人学習用 · DUO 3.0 ' + contentSummary;
 
 // ---- 保存（IDで記録。旧サンプルの記録キーには触れない） ----
 let persistent = true;
@@ -80,6 +99,35 @@ const cardsKey = 'duo-cards-v1', settingsKey = 'duo-study-settings-v1', progress
 const reviews = { 'word-en-ja': {}, 'word-ja-en': {}, example: {}, ...load(cardsKey, {}) };
 let settings = { dailyQuiz: 20, roundQuiz: 5, ...load(settingsKey, {}) };
 let progress = load(progressKey, {});
+// ---- 学習範囲（セクション選択。設定に from/to を追加するだけで、復習記録の形式は変えない） ----
+const sectionIndex = new Map(duo.sections.map((s, i) => [s, i]));
+function rangeBounds() {
+ const n = duo.sections.length, r = settings.range || {};
+ let from = Math.min(Math.max(1, r.from|0 || 1), n), to = Math.min(Math.max(1, r.to|0 || n), n);
+ if (from > to) [from, to] = [to, from];
+ return [from, to];
+}
+let scopeCache = null;
+function scope() {
+ const [from, to] = rangeBounds(), key = from+'-'+to;
+ if (scopeCache?.key !== key) {
+  const inRange = s => { const i = sectionIndex.get(s) + 1; return i >= from && i <= to; };
+  const words = [], wordIdx = [];
+  wordCards.forEach((c, i) => { if (inRange(c.example.section)) { words.push(c); wordIdx.push(i); } });
+  scopeCache = { key, from, to, words, wordIdx, examples: examples.filter(e => inRange(e.section)), label: from === to ? sectionLabel(duo.sections[from-1], from-1) : sectionLabel(duo.sections[from-1], from-1)+'〜'+sectionLabel(duo.sections[to-1], to-1).replace(/^SECTION /, '') };
+ }
+ return scopeCache;
+}
+function rangeBar(editable) {
+ const s = scope();
+ if (!editable) return '<div class="range"><span>範囲：<strong>'+esc(s.label)+'</strong> <span class="muted">（語句'+s.words.length+' · 例文'+s.examples.length+'）</span></span><button data-tab="settings" style="min-height:36px;padding:4px 12px">変更</button></div>';
+ const opts = sel => duo.sections.map((sec, i) => '<option value="'+(i+1)+'"'+(i+1===sel?' selected':'')+'>'+(i+1)+'</option>').join('');
+ return '<div class="range"><span>範囲 SECTION</span><select id="range-from" aria-label="開始セクション">'+opts(s.from)+'</select><span>〜</span><select id="range-to" aria-label="終了セクション">'+opts(s.to)+'</select><button data-range="all" style="min-height:40px;padding:4px 12px">全範囲</button><span class="muted">語句'+s.words.length+' · 例文'+s.examples.length+'</span></div>';
+}
+function setRange(from, to) {
+ settings.range = { from, to }; store(settingsKey, settings);
+ wordQueue = []; wordPos = 0; exQueue = []; exPos = 0; libLimit = 100;
+}
 function today() { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function todayProgress() { if (progress.date !== today()) progress = { date: today(), answered: 0, correct: 0 }; return progress; }
 function clampSetting(n, max) { return Math.min(Math.max(1, n|0), max); }
@@ -98,14 +146,14 @@ function speak(text, rate = 1) {
 }
 
 // ---- 状態 ----
-let tab = 'home', listMode = 'words';
+let tab = 'home', listMode = 'words', libLimit = 100, libQuery = '';
 let wordReversed = false, wordQueue = [], wordPos = 0, wordRevealed = false;
 let exQueue = [], exPos = 0, exRevealed = false;
 let quizMode = 'word', quizReversed = false, quizOrder = [], quizIndex = 0, score = 0, answer = null, quizChoices = [], cloze = null;
 const wordDeck = () => wordReversed ? 'word-ja-en' : 'word-en-ja';
 
-function startWords(all = false) { wordQueue = wordCards.filter(c => all || isDue(wordDeck(), c.id)); wordPos = 0; wordRevealed = false; }
-function startExamples(all = false) { exQueue = examples.filter(e => all || isDue('example', e.id)); exPos = 0; exRevealed = false; }
+function startWords(all = false) { wordQueue = scope().words.filter(c => all || isDue(wordDeck(), c.id)); wordPos = 0; wordRevealed = false; }
+function startExamples(all = false) { exQueue = scope().examples.filter(e => all || isDue('example', e.id)); exPos = 0; exRevealed = false; }
 
 // ---- 共通の表示部品 ----
 const sayButton = (text, label = '🔊 聞く') => '<button data-say="'+esc(text)+'">'+label+'</button>';
@@ -167,24 +215,25 @@ function render() {
  document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === tab));
  if (tab === 'home') {
   const p = todayProgress(), goal = dailyGoal();
-  const dueEnJa = wordCards.filter(c => isDue('word-en-ja', c.id)).length, dueJaEn = wordCards.filter(c => isDue('word-ja-en', c.id)).length;
-  screen.innerHTML = '<h1>今日の学習</h1><div class="pair">'
+  const sc = scope();
+  const dueEnJa = sc.words.filter(c => isDue('word-en-ja', c.id)).length, dueJaEn = sc.words.filter(c => isDue('word-ja-en', c.id)).length;
+  screen.innerHTML = '<h1>今日の学習</h1>'+rangeBar(true)+'<div class="pair">'
    +'<button class="primary" data-act="quiz">クイズ<small>単語4択・例文の穴埋め · 1回'+roundSize()+'問 · 今日 '+p.answered+' / 目標'+goal+'問'+(p.answered>=goal?' · 達成':'')+'</small><span class="progress"><span style="width:'+Math.min(100, p.answered/goal*100)+'%"></span></span></button>'
    +'<button data-act="words">単語カード<small>復習待ち 英→日 '+dueEnJa+'語 · 日→英 '+dueJaEn+'語</small></button>'
-   +'<button data-act="examples">例文カード<small>復習待ち '+examples.filter(e => isDue('example', e.id)).length+' / '+examples.length+'文 · 和訳から英文を思い出す</small></button></div>';
+   +'<button data-act="examples">例文カード<small>復習待ち '+sc.examples.filter(e => isDue('example', e.id)).length+' / '+sc.examples.length+'文 · 和訳から英文を思い出す</small></button></div>';
  } else if (tab === 'words') {
   const card = wordQueue[wordPos];
   const directions = '<div class="row" aria-label="出題方向"><button data-act="en-ja" aria-pressed="'+!wordReversed+'">英語 → 日本語</button><button data-act="ja-en" aria-pressed="'+wordReversed+'">日本語 → 英語</button></div>';
-  if (!card) { screen.innerHTML = directions+'<h1>復習待ちの単語はありません</h1><div class="row"><button class="primary" data-act="words-all">全'+wordCards.length+'語をもう一度</button><button data-act="examples">例文カードへ</button></div>'; return; }
+  if (!card) { screen.innerHTML = rangeBar(false)+directions+'<h1>復習待ちの単語はありません</h1><div class="row"><button class="primary" data-act="words-all">範囲内の全'+scope().words.length+'語をもう一度</button><button data-act="examples">例文カードへ</button></div>'; return; }
   const prompt = wordReversed ? card.sense.meaning : card.item.headword;
-  screen.innerHTML = directions+'<small>単語カード · '+(wordPos+1)+' / '+wordQueue.length+'</small><h1 class="word" lang="'+(wordReversed?'ja':'en')+'">'+esc(prompt)+'</h1>'
+  screen.innerHTML = rangeBar(false)+directions+'<small>単語カード · '+esc(card.example.section.title)+' · '+(wordPos+1)+' / '+wordQueue.length+'</small><h1 class="word" lang="'+(wordReversed?'ja':'en')+'">'+esc(prompt)+'</h1>'
    +(wordRevealed
     ? (wordReversed ? '<p class="word" lang="en" style="font-size:28px;margin:0 0 8px">'+esc(card.item.headword)+'</p>' : '')+wordDetail(card)+'<div class="row" style="margin-bottom:12px">'+sayButton(card.item.headword, '🔊 単語')+sayButton(card.example.english, '🔊 例文')+'<button data-goex="'+card.example.id+'">例文カードへ</button></div>'+gradeButtons
     : '<p class="muted">'+(wordReversed ? '英語を思い出してから答えを確認。' : '意味を思い出してから答えを確認。')+'</p><div class="row"><button class="primary" data-act="reveal">答えを見る</button>'+(wordReversed ? '' : sayButton(card.item.headword))+'</div>');
  } else if (tab === 'examples') {
   const ex = exQueue[exPos];
-  if (!ex) { screen.innerHTML = '<h1>復習待ちの例文はありません</h1><div class="row"><button class="primary" data-act="examples-all">全'+examples.length+'文をもう一度</button><button data-act="quiz">クイズへ</button></div>'; return; }
-  screen.innerHTML = '<small>例文カード · '+esc(ex.section.title)+' · 例文 '+ex.number+' · '+(exPos+1)+' / '+exQueue.length+'</small><p class="ja-big">'+esc(ex.japanese)+'</p>'
+  if (!ex) { screen.innerHTML = rangeBar(false)+'<h1>復習待ちの例文はありません</h1><div class="row"><button class="primary" data-act="examples-all">範囲内の全'+scope().examples.length+'文をもう一度</button><button data-act="quiz">クイズへ</button></div>'; return; }
+  screen.innerHTML = rangeBar(false)+'<small>例文カード · '+esc(ex.section.title)+' · 例文 '+ex.number+' · '+(exPos+1)+' / '+exQueue.length+'</small><p class="ja-big">'+esc(ex.japanese)+'</p>'
    +'<div class="row"><button data-say="'+esc(ex.english)+'">▶ 等速</button><button data-say="'+esc(ex.english)+'" data-rate="0.75">▶ ゆっくり</button></div>'
    +(exRevealed
     ? '<p class="sentence" lang="en">'+esc(ex.english)+'</p>'+termList(ex)+'<p></p>'+gradeButtons
@@ -192,7 +241,7 @@ function render() {
  } else if (tab === 'quiz') {
   const modes = '<div class="row" aria-label="クイズの種類"><button data-act="mode-word" aria-pressed="'+(quizMode==='word')+'">単語クイズ</button><button data-act="mode-cloze" aria-pressed="'+(quizMode==='cloze')+'">例文クイズ</button></div>';
   const directions = quizMode === 'word' ? '<div class="row" style="margin-top:8px" aria-label="出題方向"><button data-act="quiz-en-ja" aria-pressed="'+!quizReversed+'">英語 → 日本語</button><button data-act="quiz-ja-en" aria-pressed="'+quizReversed+'">日本語 → 英語</button></div>' : '';
-  const head = modes + directions;
+  const head = rangeBar(false) + modes + directions;
   const correct = quizOrder[quizIndex];
   if (correct === undefined) {
    const p = todayProgress();
@@ -206,25 +255,43 @@ function render() {
    +quizChoices.map(i => '<button data-choice="'+i+'" '+(answer===null?'':'disabled')+(answer!==null&&i===correct?' class="primary"':'')+'>'+esc(quizEntries[i][answerIndex])+'</button>').join('')+'</div>'
    +(answer===null ? '' : '<p role="status" class="'+(answer===correct?'ok-text':'ng-text')+'"><strong>'+(answer===correct ? '正解！' : '不正解：正解は「'+esc(quizEntries[correct][answerIndex])+'」')+'</strong></p>'+wordDetail(wordCards[correct])+'<button class="primary" data-act="advance">次へ</button>');
  } else if (tab === 'library') {
-  const exMode = listMode === 'examples';
-  screen.innerHTML = '<h1>教材一覧</h1><div class="row"><button data-act="list-words" aria-pressed="'+!exMode+'">全単語（'+wordCards.length+'）</button><button data-act="list-examples" aria-pressed="'+exMode+'">全例文（'+examples.length+'）</button></div>'
-   + duo.sections.map(section => '<h2 style="font-size:18px;margin:22px 0 0">'+esc(section.title)+'</h2>' + (exMode
-     ? section.examples.map(e => '<article><hr><p lang="en"><small>'+e.number+'.</small> <strong>'+esc(e.english)+'</strong></p><p>'+esc(e.japanese)+'</p><button data-goex="'+e.id+'">例文カードで練習</button></article>').join('')
-     : wordCards.filter(c => c.example.section === section || c.example.section.id === section.id).map(c => '<article><hr><p lang="en"><strong>'+esc(c.item.headword)+'</strong> <small>例文 '+c.example.number+'</small></p><p>'+esc(c.sense.meaning)+'</p><button data-goex="'+c.example.id+'">この例文へ</button></article>').join(''))).join('');
+  const exMode = listMode === 'examples', sc = scope();
+  screen.innerHTML = '<h1>教材一覧</h1>'+rangeBar(true)+'<div class="row"><button data-act="list-words" aria-pressed="'+!exMode+'">単語（'+sc.words.length+'）</button><button data-act="list-examples" aria-pressed="'+exMode+'">例文（'+sc.examples.length+'）</button></div>'
+   +'<input class="search" id="lib-search" type="search" placeholder="検索（英語・日本語・例文番号）" value="'+esc(libQuery)+'" autocomplete="off"><p class="muted" style="margin:0 0 4px"><small>検索は全セクションが対象です。</small></p><div id="lib-results"></div>';
+  renderLibraryResults();
  } else if (tab === 'settings') {
   const p = todayProgress();
   const stepper = (name, value, max, presets, allLabel) => '<div class="stepper"><button data-step="'+name+'" data-delta="-1" aria-label="1減らす" '+(value<=1?'disabled':'')+'>−</button><output aria-live="polite">'+value+'</output>問<button data-step="'+name+'" data-delta="1" aria-label="1増やす" '+(value>=max?'disabled':'')+'>＋</button></div><div class="row">'+presets.filter((n,i,a)=>n<=max&&a.indexOf(n)===i).map(n=>'<button data-step="'+name+'" data-set="'+n+'" aria-pressed="'+(value===n)+'">'+(allLabel&&n===max?allLabel:n+'問')+'</button>').join('')+'</div>';
-  screen.innerHTML = '<h1>設定</h1><p><strong>1回の問題数</strong><br><small>解き終えたら何回でも続けられます。単語クイズは最大'+wordCards.length+'問、例文クイズは最大'+examples.length+'問です。</small></p>'+stepper('roundQuiz', roundSize(), wordCards.length, [5,10,20,wordCards.length], '全問')
+  screen.innerHTML = '<h1>設定</h1><p><strong>学習範囲</strong><br><small>カード・クイズ・一覧の対象セクションです。復習記録は範囲を変えても残ります。</small></p>'+rangeBar(true)+'<hr><p><strong>1回の問題数</strong><br><small>解き終えたら何回でも続けられます。単語クイズは最大'+wordCards.length+'問、例文クイズは最大'+examples.length+'問です。</small></p>'+stepper('roundQuiz', roundSize(), wordCards.length, [5,10,20,wordCards.length], '全問')
    +'<hr><p><strong>1日の目標（目安）</strong><br><small>達成後も続けて解けます。単語・例文クイズの回答数を合計します。</small></p>'+stepper('dailyQuiz', dailyGoal(), 999, [10,20,30,50])
    +'<p class="muted">今日の進捗：'+p.answered+'問回答 · '+p.correct+'問正解</p>'
-   +'<hr><p><strong>教材</strong><br><small>'+esc(duo.sections.map(s => s.title).join('・'))+' · 例文'+examples.length+' · 語句'+wordCards.length+(contentSource==='imported'?'（この端末に保存済み）':'（ファイルに埋め込み）')+'</small></p><p><small>Codexがセクションを追加したら、新しい duo-study-data.json を読み込み直してください。復習記録はそのまま残ります。</small></p>'+importButton('教材ファイルを読み込み直す')
+   +'<hr><p><strong>教材</strong><br><small>'+esc(contentSummary)+(contentSource==='imported'?'（この端末に保存済み）':'（このファイルに埋め込み）')+'</small></p>'+(contentSource==='imported' ? '<p><small>教材が更新されたら、新しい duo-study-data.json を読み込み直してください。復習記録はそのまま残ります。</small></p>'+importButton('教材ファイルを読み込み直す') : '<p><small>このファイルは教材を埋め込んだMac用です。教材の更新は sync-data.py で行います。</small></p>')
    +'<hr><p><strong>オフライン</strong><br>'+(offlineReady ? '<span class="badge">準備完了：通信なしで開けます</span>' : '<span class="badge warn">未準備：HTTPSで一度開くと保存されます</span>')+'</p>';
  }
 }
 
+// 一覧の結果だけを描き直す（検索欄の入力中にフォーカスを失わないように）
+function libraryItems() {
+ const q = libQuery.trim().toLowerCase(), exMode = listMode === 'examples';
+ if (!q) return exMode ? scope().examples : scope().words;
+ const num = /^\d+$/.test(q) ? Number(q) : null;
+ if (exMode) return examples.filter(e => e.number === num || e.english.toLowerCase().includes(q) || e.japanese.includes(q));
+ return wordCards.filter(c => c.example.number === num || c.item.headword.toLowerCase().includes(q) || c.sense.meaning.includes(q) || (c.surface || '').toLowerCase().includes(q));
+}
+function renderLibraryResults() {
+ const box = document.querySelector('#lib-results'); if (!box) return;
+ const items = libraryItems(), exMode = listMode === 'examples', shown = items.slice(0, libLimit);
+ const html = shown.map(x => exMode
+  ? '<div class="libitem"><p lang="en"><small>'+esc(x.section.title)+' · '+x.number+'.</small> <strong>'+esc(x.english)+'</strong></p><p>'+esc(x.japanese)+'</p><div class="row">'+sayButton(x.english)+'<button data-goex="'+x.id+'">例文カードで練習</button></div></div>'
+  : '<div class="libitem"><p lang="en"><strong>'+esc(x.item.headword)+'</strong>'+(x.item.pronunciations?.[0]?.ipa ? ' <small>/'+esc(x.item.pronunciations[0].ipa)+'/</small>' : '')+' <small>'+esc(x.example.section.title)+' · 例文 '+x.example.number+'</small></p><p>'+esc(x.sense.meaning)+'</p><div class="row">'+sayButton(x.item.headword)+'<button data-goex="'+x.example.id+'">この例文へ</button></div></div>').join('');
+ box.innerHTML = (libQuery.trim() ? '<p class="muted"><small>'+items.length+'件見つかりました</small></p>' : '') + (html || '<p class="muted">該当なし</p>')
+  + (items.length > shown.length ? '<p><button data-act="lib-more">さらに表示（残り'+(items.length-shown.length)+'件）</button></p>' : '');
+}
 function startQuiz() {
- const pool = quizMode === 'word' ? wordCards : examples;
- quizOrder = shuffled(pool.map((_, i) => i)).slice(0, Math.min(roundSize(), pool.length));
+ const sc = scope();
+ // 単語は wordCards の添字、例文は examples の添字で持つ（解説表示・選択肢は既存の仕組みのまま）
+ const pool = quizMode === 'word' ? sc.wordIdx : sc.examples.map(e => examples.indexOf(e));
+ quizOrder = shuffled(pool).slice(0, Math.min(roundSize(), pool.length));
  quizIndex = 0; score = 0; answer = null;
  prepareQuestion();
 }
@@ -259,6 +326,8 @@ document.querySelector('main').addEventListener('click', event => {
   settings[d.step] = d.set ? Number(d.set) : current + Number(d.delta);
   store(settingsKey, settings); return render();
  }
+ if (d.range === 'all') { setRange(1, duo.sections.length); return render(); }
+ if (d.act === 'lib-more') { libLimit += 100; return renderLibraryResults(); }
  if (d.tab) return navigate(d.tab);
  if (['quiz','words','examples'].includes(d.act)) return navigate(d.act);
  if (d.goex) { exQueue = [exampleById.get(d.goex)]; exPos = 0; exRevealed = false; return navigate('examples'); }
@@ -277,7 +346,7 @@ document.querySelector('main').addEventListener('click', event => {
   quizReversed = r; return navigate('quiz');
  }
  if (d.act === 'retry') return navigate('quiz');
- if (d.act === 'list-words' || d.act === 'list-examples') listMode = d.act === 'list-words' ? 'words' : 'examples';
+ if (d.act === 'list-words' || d.act === 'list-examples') { listMode = d.act === 'list-words' ? 'words' : 'examples'; libLimit = 100; }
  else if (d.choice !== undefined && answer === null) { answer = Number(d.choice); const ok = answer === quizOrder[quizIndex]; if (ok) score++; countAnswer(ok); }
  else if (d.pool !== undefined && cloze && !cloze.checked) { const i = cloze.filled.indexOf(null); if (i >= 0) cloze.filled[i] = Number(d.pool); }
  else if (d.blank !== undefined && cloze && !cloze.checked) cloze.filled[Number(d.blank)] = null;

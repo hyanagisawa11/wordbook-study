@@ -1,6 +1,6 @@
 // オフライン用：アプリの画面一式を端末に保存し、通信がなくても開けるようにする。
 // 教材はアプリ側で端末内（localStorage）に保存するので、ここでは扱わない。
-const VERSION = '0632a9bb4d';
+const VERSION = '022f9de595';
 const CACHE = 'duo-study-' + VERSION;
 const SHELL = ['./', './index.html', './study.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
